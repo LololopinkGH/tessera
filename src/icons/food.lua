@@ -1,0 +1,101 @@
+-- Solid single-colour sprites: W is ink, . is empty. Cookie and donut are in generated.lua.
+return {
+cake = [[
+...W...W...W
+...W...W...W
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+W.WWW.WWWW.WWW
+WWWWWWWWWWWWWW
+..............
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+]],
+
+pizza = [[
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+..............
+.WWWWWWWWWWWW
+.WWW..WWWWWWW
+..WW..WWWWWW
+..WWWWWW..WW
+...WWWWW..W
+...WWWWWWWW
+....WWW.WW
+....WWWWWW
+.....WWWW
+......WW
+]],
+
+burger = [[
+...WWWWWWWW
+.WWWWWWWWWWWW
+WWWW.WWWWW.WWW
+WWWWWWWWWWWWWW
+..............
+W.WW.WW.WW.WW.
+WWWWWWWWWWWWWW
+..............
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+..............
+WWWWWWWWWWWWWW
+.WWWWWWWWWWWW
+]],
+
+icecream = [[
+.....WW
+...WWWWWW
+..WWWWWWWW
+.WWWWWWWWWW
+.WWWWWWWWWW
+WWWWWWWWWWWW
+............
+.WWWWWWWWWW
+..WWW.WWWW
+..WWWWWWWW
+...WW.WWW
+...WWWWWW
+....WWWW
+.....WW
+]],
+
+candy = [[
+WW..........WW
+WWW.WWWWWW.WWW
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+WWW.WWWWWW.WWW
+WW..........WW
+]],
+
+coffee = [[
+...W..W
+..W..W
+...W..W
+..............
+WWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWW.WW
+WWWWWWWWWW.WW
+WWWWWWWWWWWW
+.WWWWWWWWW
+..WWWWWWW
+WWWWWWWWWWW
+]],
+
+cheese = [[
+..........WWWW
+.......WWWWWWW
+....WWWWWWWWWW
+.WWWWWWWWWWWWW
+WWWW.WWWWWW.WW
+WWW...WWWWWWWW
+WWWW.WWWW..WWW
+WWWWWWWWW..WWW
+WW..WWWWWWWWWW
+WWWWWWWWWWWWWW
+]],
+}
