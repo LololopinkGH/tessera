@@ -1,55 +1,63 @@
 -- Solid single-colour sprites: W is ink, . is empty. Smile and sad faces are in generated.lua.
 return {
 user = [[
-.....WWWW
-....WWWWWW
-....WWWWWW
-....WWWWWW
-.....WWWW
-..............
-...WWWWWWWW
-..WWWWWWWWWW
-..WWWWWWWWWW
-..WWWWWWWWWW
+....WWWW....
+...WWWWWW...
+...WWWWWW...
+...WWWWWW...
+...WWWWWW...
+....WWWW....
+............
+...WWWWWW...
+.WWWWWWWWWW.
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
 ]],
 
 users = [[
-..WWW
-.WWWWW...WWW
-.WWWWW..WWWWW
-.WWWWW..WWWWW
-..WWW....WWW
+..WWWW........
+.WWWWWW..WWWW.
+.WWWWWW.WWWWWW
+.WWWWWW.WWWWWW
+.WWWWWW.WWWWWW
+..WWWW...WWWW.
 ..............
-WWWWWWW.WWWWW
-WWWWWWW.WWWWWW
-WWWWWWW.WWWWWW
-WWWWWWW.WWWWWW
+.WWWWWW..WWWW.
+WWWWWWWW.WWWWW
+WWWWWWWW.WWWWW
+WWWWWWWW.WWWWW
+WWWWWWWW.WWWWW
 ]],
 
 useradd = [[
-...WWWW
-..WWWWWW
-..WWWWWW....WW
-..WWWWWW....WW
+...WWWW.........
+..WWWWWW........
+..WWWWWW........
+..WWWWWW....WW..
+..WWWWWW....WW..
 ...WWWW...WWWWWW
 ..........WWWWWW
-.WWWWWWWW...WW
-WWWWWWWWWW..WW
-WWWWWWWWWW
-WWWWWWWWWW
+..WWWWWW....WW..
+WWWWWWWWWW..WW..
+WWWWWWWWWW......
+WWWWWWWWWW......
+WWWWWWWWWW......
 ]],
 
 userremove = [[
-...WWWW
-..WWWWWW
-..WWWWWW
-..WWWWWW
+...WWWW.........
+..WWWWWW........
+..WWWWWW........
+..WWWWWW........
+..WWWWWW........
 ...WWWW...WWWWWW
 ..........WWWWWW
-.WWWWWWWW
-WWWWWWWWWW
-WWWWWWWWWW
-WWWWWWWWWW
+..WWWWWW........
+WWWWWWWWWW......
+WWWWWWWWWW......
+WWWWWWWWWW......
+WWWWWWWWWW......
 ]],
 
 chat = [[
@@ -80,17 +88,19 @@ WWWWWWWWWWWWWW
 ]],
 
 bell = [[
-......WW
-.....WWWW
-....WWWWWW
-...WWWWWWWW
-...WWWWWWWW
-...WWWWWWWW
-..WWWWWWWWWW
-.WWWWWWWWWWWW
+......WW......
+....WWWWWW....
+...WWWWWWWW...
+..WWWWWWWWWW..
+..WWWWWWWWWW..
+..WWWWWWWWWW..
+..WWWWWWWWWW..
+.WWWWWWWWWWWW.
+WWWWWWWWWWWWWW
 WWWWWWWWWWWWWW
 ..............
-......WW
+.....WWWW.....
+......WW......
 ]],
 
 like = [[

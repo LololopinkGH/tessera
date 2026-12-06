@@ -1,19 +1,21 @@
 # Tessera
 
-A Roblox interface library with 309 hand-drawn pixel icons. Multi-column pages, every common control, themes, fonts, configs, and motion on every state change. Plain **Lua 5.1 syntax**, so it runs from an executor with `loadstring` and as a ModuleScript in Studio.
+A Roblox interface library with 319 hand-drawn pixel icons. Multi-column pages, every common control, themes, fonts, configs, and motion on every state change. Plain **Lua 5.1 syntax**, so it runs from an executor with `loadstring` and as a ModuleScript in Studio.
 
 ![Combat tab in the Graphite theme](docs/combat.jpg)
 
-| Inventory, toasts | Paper theme | Sprite gallery |
+| Inventory, toasts | Settings in the Paper theme | Sprite gallery |
 |---|---|---|
 | ![Inventory](docs/farm.jpg) | ![Paper](docs/paper.jpg) | ![Gallery](docs/gallery.jpg) |
 
 - Pages hold any number of columns. They fold to fewer columns when the window gets narrow
 - Icons are single-colour pixel art that takes the theme's tint. They are drawn with merged Frames, so they work in any game with no uploaded images
-- Icons can come from words: a tab called "Auto Farm" gets the wheat icon, "Aimbot" the crosshair. About 950 words are mapped
-- Seven themes, live switching, accent colour, interface font and corner roundness, all changeable while the window is open
+- Icons can come from words: a tab called "Auto Farm" gets the wheat icon, "Aimbot" the crosshair. About 1,000 words are mapped
+- 17 themes (dark, light and high contrast), accent presets, interface font and corner roundness, all changeable while the window is open
+- A theme editor in Settings: change any colour live, save the result as a named theme, share it as a short code
+- The player's theme, font, corners and scale are remembered between sessions
 - One highlight slides between tabs; tabboxes, toggles, sliders, popups, toasts and dialogs all animate
-- Configs saved to the executor's workspace folder, with autoload
+- Configs saved to the executor's workspace folder, with autoload, built-in presets, reset to defaults and shareable config codes
 - Keybinds with Toggle, Hold and Always modes, plus an on-screen keybind list
 - Search across every tab
 - Works with Linoria, Fluent and Rayfield style calls
@@ -26,7 +28,7 @@ Executor:
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/LololopinkGH/tessera/main/dist/Tessera.lua"))()
 ```
 
-Studio: put `dist/Tessera.lua` in a ModuleScript and `require` it from a LocalScript. The file is about 220 KB; if you set `Source` from a plugin, use `ScriptEditorService:UpdateSourceAsync`, since plain `Source` assignment stops at 200,000 characters.
+Studio: put `dist/Tessera.lua` in a ModuleScript and `require` it from a LocalScript. The file is about 245 KB; if you set `Source` from a plugin, use `ScriptEditorService:UpdateSourceAsync`, since plain `Source` assignment stops at 200,000 characters.
 
 ## Quick start
 
@@ -74,7 +76,9 @@ Read values anywhere with `Library.Toggles.Aimbot.Value` and `Library.Options.Fo
 | `Profile` | true | avatar and name at the bottom of the sidebar |
 | `ConfirmClose` | true | asks before the close button unloads |
 | `MobileButton` | touch only | floating button that toggles the window |
-| `Folder` | "Tessera" | where configs are saved |
+| `Folder` | "Tessera" | where configs, themes and interface settings are saved |
+| `RememberInterface` | true | reapplies the player's last theme, font, corners and scale |
+| `AutoLoad` | true | loads the autoload config once the script has built its elements |
 
 Methods: `AddTab`, `AddTabGroup(title)`, `AddSettingsTab`, `SelectTab(tab or index or title)`, `SetVisible`, `Toggle`, `Minimize`, `SetSize`, `SetTitle(title, subtitle)`, `SetIcon`, `Dialog`, `Search(text)`.
 
@@ -86,6 +90,7 @@ local Tab = Window:AddTab({ Title = "Visuals", Icon = "eye", Description = "Show
 
 - `Columns` is how many the page wants. When a column would get narrower than `Library.MinColumnWidth` (220), the page drops a column and the extra sections flow into the remaining ones
 - `Tab:AddSection({ Title, Icon, Column, Meta, Collapsible, Collapsed })`. Leave out `Column` and the section goes to the shortest column
+- `Section:WhenExpanded(function(section) ... end)` builds a collapsed section's contents the first time someone opens it
 - `Tab:AddLeftGroupbox(title)` and `AddRightGroupbox(title)` work as in Linoria
 - `Tab:AddTabbox({ Column })` returns a card with small tabs: `local Head = box:AddTab("Head")`
 - Elements added straight to a tab go into an untitled section: `Tab:AddToggle(...)`
@@ -115,6 +120,7 @@ Common methods: `:Set(v)`, `:SetValue(v)`, `:Get()`, `:OnChanged(fn)`, `:SetTitl
 | `AddLabel` | text, `Color` | |
 | `AddParagraph` | `Title`, `Content` (rich text) | |
 | `AddProgress` | `Max`, `Default`, `Format(value, max)` | number |
+| `AddSwatches` | `Colors = { "#F2B544", Color3... }`, `Default`. A row of preset colours; a ring slides to the chosen one | Color3 |
 | `AddItemSlots` | `Items = { { Icon, Title, Count, Value, Description } }`, `Multi`, `SlotSize` | item value |
 | `AddImage` | `Image`, `Height`, `ScaleType` | |
 | `AddDivider(text)`, `AddSpace(height)` | | |
@@ -131,27 +137,27 @@ A keybind on a toggle drives it: Toggle mode flips it, Hold mode keeps it on whi
 
 ## Pixel icons
 
-![All 309 icons](docs/sprites.png)
+![All 319 icons](docs/sprites.png)
 
 Every icon is 16 x 16 pixels in one colour, with cut-outs for detail. They take the colour of whatever they sit in: secondary text in the sidebar, the accent on the selected tab, the notice colour in a toast. They look sharpest at 16, 32 or 48 px.
 
 | Group | Icons |
 |---|---|
-| Combat (23) | arrow, axe, bomb, bow, bullet, crosshair, dagger, fist, grenade, gun, hammer, mace, rifle, scythe, shield, shuriken, spear, staff, sword, swords, target, trident, wand |
-| Status (26) | alarm, bolt, bone, boom, chart, clock, fire, flag, ghost, halo, heart, heartbreak, heartplus, hourglass, levelup, poison, potion, skull, skullbones, star, stopwatch, thermometer, tomb, warning, zombie, zzz |
-| Items (29) | backpack, book, box, card, cart, cash, chest, coin, coins, crown, gem, gift, key, lock, map, medal, moneybag, percent, piggybank, ring, safe, scroll, shoppingbag, store, tag, ticket, trophy, unlock, wallet |
-| Sports and games (19) | ball, baseball, basketball, beachball, bowling, cards, chess, cone, eightball, football, golf, joystick, puzzle, racket, skateboard, soccer, tennis, volleyball, whistle |
-| Nature (30) | apple, bread, cactus, carrot, cloud, drop, egg, fish, flower, globe, leaf, log, meat, moon, mountain, mushroom, ore, palm, pine, planet, rain, rock, snow, sprout, storm, sun, tree, wave, wheat, wind |
-| Food (9) | burger, cake, candy, cheese, coffee, cookie, donut, icecream, pizza |
+| Combat (24) | arrow, axe, bomb, bow, bullet, crosshair, dagger, fist, grenade, gun, hammer, helmet, mace, rifle, scythe, shield, shuriken, spear, staff, sword, swords, target, trident, wand |
+| Status (27) | alarm, bolt, bone, boom, chart, clock, fire, flag, ghost, halo, heart, heartbreak, heartplus, hourglass, levelup, poison, potion, skull, skullbones, sparkles, star, stopwatch, thermometer, tomb, warning, zombie, zzz |
+| Items (30) | backpack, book, box, card, cart, cash, chest, coin, coins, crown, gem, gift, key, lock, map, medal, moneybag, percent, piggybank, ring, safe, scroll, shirt, shoppingbag, store, tag, ticket, trophy, unlock, wallet |
+| Sports and games (21) | ball, baseball, basketball, beachball, bowling, cards, chess, cone, dumbbell, eightball, football, golf, joystick, podium, puzzle, racket, skateboard, soccer, tennis, volleyball, whistle |
+| Nature (31) | apple, bread, cactus, carrot, cloud, clover, drop, egg, fish, flower, globe, leaf, log, meat, moon, mountain, mushroom, ore, palm, pine, planet, rain, rock, snow, sprout, storm, sun, tree, wave, wheat, wind |
+| Food (10) | burger, cake, candy, cheese, coffee, cookie, donut, icecream, pizza, pumpkin |
 | Tools (18) | anvil, brush, bucket, flashlight, hoe, lantern, magnet, pencil, pickaxe, rod, saw, scissors, screwdriver, shovel, toolbox, torch, wateringcan, wrench |
 | Creatures (25) | alien, bat, bee, bird, bug, butterfly, cat, chicken, cow, crab, dino, dog, dragon, frog, octopus, owl, paw, pig, rabbit, robot, shark, slime, snake, spider, turtle |
 | Movement (12) | anchor, boots, feather, footprints, parachute, portal, radar, rocket, run, speedometer, spring, wings |
 | Travel and places (15) | bank, bicycle, boat, car, castle, door, factory, helicopter, home, plane, tent, tower, train, truck, ufo |
 | People (12) | bell, belloff, chat, dislike, like, mail, sad, smile, user, useradd, userremove, users |
-| Interface (33) | bulb, calendar, camera, compass, cursor, database, dice, error, eye, eyeoff, folder, gamepad, gear, hashtag, headphones, image, inbox, info, layers, mic, monitor, palette, phone, pin, question, radiation, save, send, share, shieldcheck, success, video, window |
-| Glyphs (58) | arrow_down, arrow_left, arrow_right, arrow_up, battery, bookmark, check, chevron_down, chevron_left, chevron_right, chevron_up, chip, clipboard, close, code, copy, dot, dots, dots_vertical, download, exit, expand, external, file, filter, grid, grip, keyboard, link, list, login, maximize, menu, minus, mouse, music, mute, next, pause, play, plus, power, previous, redo, refresh, search, server, shrink, sliders, sort, stop, swap, terminal, trash, undo, upload, volume, wifi |
+| Interface (34) | bulb, calendar, camera, compass, cursor, database, dice, error, eye, eyeoff, folder, gamepad, gear, hand, hashtag, headphones, image, inbox, info, layers, mic, monitor, palette, phone, pin, question, radiation, save, send, share, shieldcheck, success, video, window |
+| Glyphs (60) | arrow_down, arrow_left, arrow_right, arrow_up, ban, battery, bookmark, check, chevron_down, chevron_left, chevron_right, chevron_up, chip, clipboard, close, code, copy, dot, dots, dots_vertical, download, exit, expand, external, file, filter, grid, grip, infinity, keyboard, link, list, login, maximize, menu, minus, mouse, music, mute, next, pause, play, plus, power, previous, redo, refresh, search, server, shrink, sliders, sort, stop, swap, terminal, trash, undo, upload, volume, wifi |
 
-**Icons from words.** About 950 words map to icons: aimbot, esp, noclip, teleport, autofarm, killaura, codes, pets, rebirth, webhook, keybinds, obby, tycoon, sniper... `Icon = "auto"` (or leaving `Icon` out on tabs) picks one from the title, last word first. `scroll`, `skull` and `ball` are icons in their own right.
+**Icons from words.** About 1,000 words map to icons: aimbot, esp, noclip, teleport, autofarm, killaura, codes, pets, rebirth, webhook, keybinds, obby, tycoon, sniper... `Icon = "auto"` (or leaving `Icon` out on tabs) picks one from the title, last word first. `scroll`, `skull` and `ball` are icons in their own right.
 
 ```lua
 Library:ResolveIcon("Auto Farm")       --> "wheat"
@@ -176,7 +182,7 @@ Icons in your own GUIs: `Library:CreateIcon({ Parent = frame, Icon = "skull", Si
 
 ## Themes, fonts and corners
 
-`Graphite` (default), `Ink`, `Moss`, `Ember`, `Rose`, `Mono`, `Paper` (light).
+Dark: `Graphite` (default), `Ink`, `Slate`, `Ocean`, `Abyss` (near black), `Moss`, `Mint`, `Ember`, `Dune`, `Crimson`, `Rose`, `Dusk`, `Mono`. High contrast: `Contrast`. Light: `Paper`, `Frost`, `Latte`. Every theme keeps body text at 7:1 contrast or better and secondary text at 4.5:1.
 
 ```lua
 Library:SetTheme("Ink")
@@ -187,6 +193,18 @@ Library:SetRoundness(0.5)       -- half the designed corner radius
 ```
 
 All of these restyle the open window in place, and the Settings tab offers them as controls.
+
+**Saved themes.** The Settings tab has a collapsed Theme editor with a picker for every colour. Players can save the result under a name, delete it, or copy it as a code that someone else pastes into Import. The same works from code:
+
+```lua
+Library:SaveTheme("Night shift")    -- the colours on screen, stored in <Folder>/themes
+local code = Library:ExportTheme()   -- text; also copied when the executor allows it
+Library:ImportTheme(code, "Shared")
+Library:DeleteTheme("Night shift")
+Library.AccentPresets = { "#F2B544", "#46A0FF" }  -- the accent swatches in Settings
+```
+
+**Remembered interface.** When a player changes the theme, accent, font, corners, scale, motion, menu key, keybind list or watermark in Settings, it is written to `<Folder>/interface.json` and applied the next time any script using that folder opens a window. Pass `RememberInterface = false` to `CreateWindow` to turn this off.
 
 Theme keys: Background, Sidebar, Surface, Control, ControlHover, Slot, Border, BorderStrong, Text, TextSecondary, TextMuted, Accent, AccentText, Success, Warning, Danger.
 
@@ -219,10 +237,20 @@ Library:LoadConfig("farming")
 Library:ListConfigs()
 Library:DeleteConfig("farming")
 Library:SetAutoload("farming")
-Library:LoadAutoload()          -- call after building your UI
+Library:ResetConfig()                 -- every option back to its default (theme and keys stay)
+local code = Library:ExportConfig()   -- text to share; also copied when the executor allows it
+Library:ImportConfig(code)
+
+-- ready-made configs that show first in the list and cannot be overwritten
+Library:AddConfigPreset("Legit", { Aimbot = true, Fov = 60, Smoothing = 0.6 })
+Library:AddConfigPreset("Rage", { Aimbot = true, Fov = 360, Targets = { "Players", "Mobs" } })
 ```
 
-Files go to `<Folder>/configs/<name>.json` through the executor's `writefile`. Without file functions (Studio) configs live in memory for the session. `AddSettingsTab` gives players all of this as UI.
+- Files go to `<Folder>/configs/<name>.json` through the executor's `writefile`. Without file functions (Studio) configs live in memory for the session
+- The autoload config loads by itself right after your script builds its window, with a short toast. Values for elements your script creates later (after a `task.wait`, say) are held and applied when those elements appear, so a slow script still gets its whole config. Calling `Library:LoadAutoload()` yourself is still fine; it only runs once
+- Configs hold your script's options only. Interface settings are remembered on their own (see above), so loading or sharing a config never changes anyone's theme, scale or keys
+- Saving over an existing config asks for a second click
+- `AddSettingsTab` gives players all of this as UI
 
 ## Executor notes
 
@@ -234,11 +262,14 @@ Files go to `<Folder>/configs/<name>.json` through the executor's `writefile`. W
 
 ## Performance
 
-- Each icon is merged into a few rectangles once (about 30 Frames instead of 256 pixels) and cached as a template. Later uses are one `Clone`
-- Icons ship as 64-character bitmasks and are unpacked only when first drawn, which keeps the whole library at about 220 KB
-- Item slot icons on a tab nobody has opened yet are drawn when it first opens. The demo, with its 309-icon gallery, starts with about 3,100 instances
+- Icons ship as rectangles worked out at build time: the fewest that paint each icon exactly (an integer program, 11 per icon on average instead of 256 pixels). The game client does no pixel work at all; the first use builds a template and later uses are one `Clone`
+- A tab's heavy content (icon grids) is drawn when the tab first opens, a few milliseconds per frame. Opening the demo's 319-icon gallery takes about 5 ms on the frame you click, down from 90 ms
+- Collapsed sections can build their contents on first open (`WhenExpanded`); the Settings tab's theme editor does
+- Theme and accent pickers repaint at most once per frame while you drag them
 - Input runs through two global connections. Drags connect only while the pointer is down. Nothing runs every frame unless the watermark is on
 - Theme, font and roundness changes restyle bound instances in place; destroyed ones are pruned, so nothing piles up over a long session
+
+Measured in Studio with the demo: the library loads in about 18 ms and builds the demo window in about 53 ms. With every tab opened the demo has about 7,600 GUI objects, most of them the 319-icon gallery; a typical toggle, slider or dropdown row is 10 to 20.
 
 ## Building
 
@@ -250,4 +281,4 @@ python tools/preview_icons.py docs/sprites.png
 
 Source: `src/lib/core.lua` (utilities, theme, fonts, motion, icon renderer), `window.lua` (window, tabs, columns, sections, popups), `elements.lua`, `extras.lua` (notifications, dialogs, overlays, configs, settings tab). Icons live in `src/icons/*.lua` and are centred into 16 x 16 at build time.
 
-`tests/studio_harness.lua` is appended to `example.lua` in a Studio LocalScript and prints a PASS or FAIL line for each of its 63 checks.
+`tests/studio_harness.lua` is appended to `example.lua` in a Studio LocalScript and prints a PASS or FAIL line for each of its 97 checks.

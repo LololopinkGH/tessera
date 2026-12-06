@@ -83,6 +83,10 @@ local Visuals = Window:AddTab({ Title = "Visuals", Icon = "eye", Description = "
 
 local Esp = Visuals:AddSection({ Title = "Players", Icon = "users" })
 Esp:AddToggle("EspBoxes", { Title = "Boxes", Default = true }):AddColorPicker("EspBoxColor", { Default = Color3.fromRGB(242, 181, 68) })
+Esp:AddSwatches("EspPalette", {
+	Title = "Quick colours", Colors = { "#F2B544", "#E5484D", "#4CC38A", "#46A0FF", "#BAA0FF", "#ECECEC" }, Default = "#F2B544", Save = false,
+	Callback = function(c) Options.EspBoxColor:Set(c) end,
+})
 Esp:AddToggle("EspNames", { Title = "Names", Default = true })
 Esp:AddToggle("EspHealth", { Title = "Health bars", Default = false })
 Esp:AddToggle("EspTracers", { Title = "Tracers", Default = false })
@@ -213,6 +217,14 @@ Gallery = Set:AddItemSlots({
 
 Window:AddTabGroup("Other")
 Window:AddSettingsTab()
+
+-- Ready-made configs: they show first in Settings > Configs and load like saved ones.
+Library:AddConfigPreset("Legit", {
+	AimEnabled = true, AimFov = 60, AimSmooth = 0.6, AuraEnabled = false, AuraRange = 8,
+})
+Library:AddConfigPreset("Rage", {
+	AimEnabled = true, AimFov = 360, AimSmooth = 0, AuraEnabled = true, AuraRange = 24, AuraTargets = { "Players", "Mobs", "Bosses" },
+})
 
 Toggles.FarmOn:OnChanged(function(on)
 	Library:Notify({

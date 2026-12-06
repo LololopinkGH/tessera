@@ -2,6 +2,7 @@
 
 usage: python tools/build.py [--no-check]
 """
+import json
 import os
 import pathlib
 import re
@@ -10,6 +11,7 @@ import subprocess
 import sys
 
 from icons import ROOT, load_sprites
+from rects import check, encode as rect_encode, min_cover
 
 PARTS = ["core.lua", "window.lua", "elements.lua", "extras.lua"]
 OUT = ROOT / "dist" / "Tessera.lua"
@@ -35,15 +37,29 @@ def main():
             print("!", p)
         sys.exit(1)
 
+    # covers are slow to solve, so they are cached by sprite content between builds
+    cache_path = ROOT / "tools" / ".rects_cache.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    fresh = {}
+
     def encode(rows):
         flat = "".join(rows)
         if set(flat) <= {".", "W"}:
-            # single colour: 256 pixels as a 64-digit hex bitmask
-            bits = "".join("1" if ch == "W" else "0" for ch in flat)
-            return "#" + "".join(f"{int(bits[i:i + 4], 2):X}" for i in range(0, 256, 4))
+            # single colour: the fewest rectangles that paint it, as "@xywh..."
+            key = flat
+            if key not in cache:
+                cover = min_cover(rows)
+                if not check(rows, cover):
+                    print("! bad rectangle cover")
+                    sys.exit(1)
+                cache[key] = rect_encode(cover)
+            fresh[key] = cache[key]
+            return cache[key]
         return flat
 
     sprite_lines = "".join(f'\n\t{name} = "{encode(rows)}",' for name, rows in sorted(sprites.items()))
+    cache_path.write_text(json.dumps(fresh, sort_keys=True))
+    frames = sum(len(v) // 4 for v in fresh.values())
     palette_lines = "".join(f'\n\t{k} = "{v}",' for k, v in palette.items())
 
     # every word alias must point at a sprite that exists
@@ -69,7 +85,7 @@ def main():
 
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(source, encoding="utf-8", newline="\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(sprites)} sprites, {len(aliases)} word aliases, {source.count(chr(10))} lines, {len(source) // 1024} KB")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(sprites)} sprites ({frames} frames in all), {len(aliases)} word aliases, {source.count(chr(10))} lines, {len(source) // 1024} KB")
 
     if "--no-check" not in sys.argv:
         luac = find_luac()

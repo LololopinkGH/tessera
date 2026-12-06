@@ -15,23 +15,23 @@ WW
 ]],
 
 shovel = [[
-..........WWWW
-..........W..W
-..........WWWW
-.........WW
-........WW
-.......WW
-......WW
-..WWWWW
-.WWWWWW
-WWWWWWW
-WWWWWW
-WWWWW
-.WWW
+.........WWWWW
+.........WW.WW
+.........WWWWW
+.........WW...
+........WW....
+.......WW.....
+......WW......
+..WWWWW.......
+.WWWWWW.......
+WWWWWWW.......
+WWWWWW........
+WWWWW.........
+.WWW..........
 ]],
 
 rod = [[
-...........WWW
+...........WW.
 ..........WW.W
 .........WW..W
 ........WW...W
@@ -39,10 +39,10 @@ rod = [[
 ......WW.....W
 .....WW......W
 ....WW.......W
-...WW........W
-..WW.....W..W
-.WWW......WW
-WWW
+...WW.......WW
+..WW........WW
+.WWWW.......WW
+WW.WW.........
 ]],
 
 wrench = [[
@@ -75,19 +75,20 @@ WWWWWWWWWWWWWW
 ]],
 
 torch = [[
-......W
-.....WW.W
-.....WWWW
-....WW.WWW
-....WWWWWW
-.....WWWW
-..........
-....WWWWWW
-.....WWWW
-.....WWWW
-.....WWWW
-.....WWWW
-......WW
+...W....
+..WW..W.
+..WWW.WW
+.WWWWWWW
+.WWW.WWW
+.WW...WW
+..WW.WW.
+........
+WWWWWWWW
+.WWWWWW.
+..WWWW..
+...WW...
+...WW...
+...WW...
 ]],
 
 magnet = [[
@@ -116,49 +117,51 @@ WWWWWWWWWWWWWW
 ]],
 
 scissors = [[
-W..........W
 WW........WW
-.WW......WW
-..WW....WW
-...WW..WW
-....WWWW
-.....WW
-....WWWW
-.WWWW..WWWW
+WWW......WWW
+.WWW....WWW.
+..WWW..WWW..
+...WWWWWW...
+....WWWW....
+...WWWWWW...
+..WWW..WWW..
+.WWWW..WWWW.
 WW..W..W..WW
 WW..W..W..WW
-.WWW....WWW
+.WWW....WWW.
 ]],
 
 brush = [[
 ............WW
-...........WWW
-..........WWW
-.........WWW
-........WWW
-.......WWW
-.....WWWW
-....WWW
-..WWWWW
-.WWWWW
-WWWWW
-WWW
+...........WW.
+..........WW..
+.........WW...
+........WW....
+......WWWW....
+.....WWWWW....
+....WWWWW.....
+....WWWW......
+...WW.........
+.WWWWW........
+WWWWWW........
+WWWWW.........
+WWW...........
 ]],
 
 pencil = [[
-...........WW
+...........WW.
 ..........WWWW
 .........W.WWW
-........WWW.W
-.......WWWWW
-......WWWWW
-.....WWWWW
-....WWWWW
-...WWWWW
-...WWWW
-..W.WW
-..WW
-.W
+........WWW.W.
+.......WWWWW..
+......WWWWW...
+.....WWWWW....
+....WWWWW.....
+...WWWWW......
+...WWWW.......
+..W.WW........
+..WW..........
+.WW...........
 ]],
 
 saw = [[
@@ -172,18 +175,19 @@ WWWWW
 
 screwdriver = [[
 ............WW
-...........WW
-..........WW
-.........WW
-........WW
-.......WW
-.....WWWW
-....WW.WW
-...WWWWW
-..WW.WW
-.WWWWW
-WWWW
-WW
+...........WW.
+..........WW..
+.........WW...
+........WW....
+.......WW.....
+......WW......
+....WWWW......
+...WWWWW......
+..WWWWW.......
+.WWWWW........
+WWWWW.........
+WWWW..........
+.WW...........
 ]],
 
 toolbox = [[
@@ -199,16 +203,20 @@ WWWWWWWWWWWWWW
 ]],
 
 lantern = [[
-....WWWW
-...W....W
-..WWWWWWWW
-...WWWWWW
-..W..WW..W
-..W.WWWW.W
-..W.WWWW.W
-..W..WW..W
-..WWWWWWWW
-.WWWWWWWWWW
+....WWWW....
+...WW..WW...
+...WWWWWW...
+..WWWWWWWW..
+WWWWWWWWWWWW
+.WW......WW.
+.WW...W..WW.
+.WW..WW..WW.
+.WW.WWWW.WW.
+.WW.WWWW.WW.
+.WW..WW..WW.
+.WW......WW.
+WWWWWWWWWWWW
+.WWWWWWWWWW.
 ]],
 
 flashlight = [[
@@ -220,16 +228,19 @@ WWWWWWWWWWWWWW
 ]],
 
 hoe = [[
-WWWWWW
-WWWWWWWWW
-WWW..WWWWWW
-.......WWWW
-........WW
-.........WW
-..........WW
-...........WW
-............WW
-.............WW
+....WWWWWWWW..
+..WWWWWWWWWWW.
+..WWW....WWWW.
+..WW.....WWW..
+........WWW...
+.......WW.....
+......WW......
+.....WW.......
+....WW........
+...WW.........
+..WW..........
+.WW...........
+WW............
 ]],
 
 wateringcan = [[

@@ -263,18 +263,18 @@ WWWWWWWWWWWWWW
 
 hourglass = [[
 WWWWWWWWWWWW
-.W........W
-.WW......WW
-..WWWWWWWW
-...WWWWWW
-....WWWW
-.....WW
-.....WW
-....W..W
-...W....W
-..W..WW..W
-.W.WWWWWW.W
-.WWWWWWWWWW
+WWWWWWWWWWWW
+.WW......WW.
+.WWWWWWWWWW.
+..WWWWWWWW..
+...WWWWWW...
+....WWWW....
+....WWWW....
+...WW..WW...
+..WW.WW.WW..
+.WW.WWWW.WW.
+.WWWWWWWWWW.
+WWWWWWWWWWWW
 WWWWWWWWWWWW
 ]],
 
@@ -325,19 +325,19 @@ levelup = [[
 ]],
 
 halo = [[
-...WWWWWWW
-.WW.......WW
-...WWWWWWW
-...........
-....WWWWW
-...WWWWWWW
-...WWWWWWW
-...WWWWWWW
-....WWWWW
-...........
-...WWWWWWW
-.WWWWWWWWWWW
-WWWWWWWWWWWWW
+..WWWWWWWW..
+WWW......WWW
+..WWWWWWWW..
+............
+....WWWW....
+...WWWWWW...
+...WWWWWW...
+....WWWW....
+............
+..WWWWWWWW..
+.WWWWWWWWWW.
+WWWWWWWWWWWW
+WWWWWWWWWWWW
 ]],
 
 zzz = [[
@@ -358,19 +358,20 @@ WWWWWWW
 
 
 thermometer = [[
-......WW
-.....WWWW
-.....W..W..WW
-.....W..W
-.....W..W..WW
-.....WWWW
-.....WWWW..WW
-.....WWWW
-....WWWWWW
-...WWWWWWWW
-...WWWWWWWW
-...WWWWWWWW
-....WWWWWW
+...WW....
+..WWWW.WW
+..W..W...
+..W..W.WW
+..W..W...
+..WWWW.WW
+..WWWW...
+..WWWW...
+.WWWWWW..
+WWWWWWWW.
+WWWWWWWW.
+WWWWWWWW.
+.WWWWWW..
+..WWWW...
 ]],
 
 stopwatch = [[
@@ -404,5 +405,22 @@ WWWWWWWWWWWWW
 .WWWWWWWWWWW
 ..WWWWWWWWW
 .WW.......WW
+]],
+
+sparkles = [[
+..........W...
+.........WWW..
+........WWWWW.
+.....W...WWW..
+.....W....W...
+....WWW.......
+....WWW.......
+..WWWWWWW.....
+WWWWWWWWWWW...
+..WWWWWWW.....
+....WWW.......
+....WWW.......
+.....W........
+.....W........
 ]],
 }

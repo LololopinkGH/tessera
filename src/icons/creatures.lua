@@ -25,17 +25,17 @@ WWWWWWWWWWWWWW
 ]],
 
 spider = [[
-.W........W
-..W..WW..W
-W..WWWWWW..W
-.WWW.WW.WWW
-...WWWWWW
-WWWWWWWWWWWW
-...WWWWWW
-.WWWWWWWWWW
-W..WWWWWW..W
-..W.WWWW.W
-.W........W
+.WW........WW.
+...W..WW..W...
+...W.WWWW.W...
+WW..WWWWWW..WW
+..WWWWWWWWWW..
+....WWWWWW....
+..WWWWWWWWWW..
+WW..WWWWWW..WW
+...W.WWWW.W...
+...W..WW..W...
+.WW........WW.
 ]],
 
 dragon = [[
@@ -228,17 +228,18 @@ WWW.WWWW.WWW
 ]],
 
 chicken = [[
-...W.W
-...WWW
-..WWWWW
+...WW.........
+..WWWW........
+..WWWWW.......
 ..W.WWW.....WW
 WWWWWWW....WWW
 ..WWWWWWWWWWWW
 ..WWWWWWWWWWWW
-...WWWWWW..WW
-....WWWWWWWW
-......W..W
-......W..W
+..WWWW....WWW.
+...WWWWWWWWW..
+....WWWWWWW...
+......W..W....
+.....WW.WW....
 ]],
 
 owl = [[
@@ -269,38 +270,40 @@ WWWW.WW.WWWW
 ]],
 
 turtle = [[
-...WWWWWW
-..WW.WW.WW
+...WWWWWW......
+..WW.WW.WW.....
 .WW.WWWW.WW.WWW
 WWWWWWWWWWWW.WW
 WWWWWWWWWWWWWWW
-................
-.WW.......WW
-.WW.......WW
+.WW.......WW...
+.WW.......WW...
 ]],
 
 crab = [[
-.WW......WW
-WW.W....W.WW
-WWWW....WWWW
-.WW.W..W.WW
-..WWWWWWWW
-WWWWWWWWWWWW
-.WWWWWWWWWW
-W..W....W..W
+.WW........WW.
+WW.W......W.WW
+WWWW......WWWW
+.WW..W..W..WW.
+..WW.W..W.WW..
+...WWWWWWWW...
+WWWWWWWWWWWWWW
+..WWWWWWWWWW..
+.WW.WW..WW.WW.
+WW..W....W..WW
 ]],
 
 octopus = [[
-...WWWWWW
-..WWWWWWWW
-.WWWWWWWWWW
-.WW..WW..WW
-.WW..WW..WW
-.WWWWWWWWWW
-..WWWWWWWW
-WW.W.WW.W.WW
-W..W.WW.W..W
-W.W..WW..W.W
+...WWWWWW...
+..WWWWWWWW..
+.WWWWWWWWWW.
+.WW..WW..WW.
+.WW..WW..WW.
+.WWWWWWWWWW.
+..WWWWWWWW..
+.WWWWWWWWWW.
+WW.WW..WW.WW
+W..WW..WW..W
+..WW....WW..
 ]],
 
 shark = [[

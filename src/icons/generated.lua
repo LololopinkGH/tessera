@@ -20,18 +20,18 @@ WW.WWW...WWW.WW
 
 radar = [[
 .....WWWW
-...WWW..WWW
-..WW...W..WW
+...WWWWWWWW
+..WWW....WWW
+.WW....WW..WW
 .WW....WWW.WW
-.W.....WWWW.W
-WW.....WW...WW
-W.....WW.....W
-W.....WW.....W
-WW......WW..WW
-.W......WW..W
+WW.....WWWW.WW
+WW....WWWWW.WW
+WW....WW....WW
+WW.WW.......WW
+.WWWW......WW
 .WW........WW
-..WW......WW
-...WWW..WWW
+..WWW....WWW
+...WWWWWWWW
 .....WWWW
 ]],
 
@@ -53,20 +53,20 @@ WWWWW
 ]],
 
 belloff = [[
-W
-.W....WW
-..W..WWWW
-...W.WWWWW
-....W.WWWWW
-...W.W.WWWW
-...WW.W.WWW
-..WWWW.W.WWW
-.WWWWWW.W.WWW
-WWWWWWWW.W.WWW
-..........W
-......WW...W
-............W
-.............W
+WW
+.WW...WW
+..WW..WWWW
+...WW.WWWWW
+....WW.WWWWW
+..WW.WW.WWWW
+..WWW.WW.WWW
+..WWWW.WW.WW
+.WWWWWW.WW
+WWWWWWWW.WW
+WWWWWWWW..WW
+...........WW
+......WW....WW
+......WW
 ]],
 
 ball = [[
@@ -230,34 +230,34 @@ golf = [[
 ]],
 
 globe = [[
-....WW.WW
-...WWW.WWW
-..WWWW.WWWW
-.
-WWW.WW.WW.WWW
-WWW.WW.WW.WWW
-.
-WWW.WW.WW.WWW
-WWW.WW.WW.WWW
-.
-..WWWW.WWWW
-...WWW.WWW
-....WW.WW
+....WWWWW
+...WWWWWWW
+..WWW...WWW
+.WWW..W..WWW
+WWWW.WWW.WWWW
+WWWW.WWW.WWWW
+WW.........WW
+WWWW.WWW.WWWW
+WWWW.WWW.WWWW
+.WWW..W..WWW
+..WWW...WWW
+...WWWWWWW
+....WWWWW
 ]],
 
 compass = [[
 .....WWWW
 ...WWWWWWWW
-..WW......WW
-.WW........WW
-.W.......W..W
-WW.....WW...WW
-WW....WWW...WW
-WW...WWW....WW
-WW...WW.....WW
-.W..W.......W
-.WW........WW
-..WW......WW
+..WWW....WWW
+.WWW......WWW
+.WW.....WW.WW
+WW...WWWWW..WW
+WW...W.WW...WW
+WW...W..W...WW
+WW..W.WWW...WW
+.WW.WW.....WW
+.WWW......WWW
+..WWW....WWW
 ...WWWWWWWW
 .....WWWW
 ]],
@@ -427,46 +427,48 @@ WWWWWW
 ]],
 
 sun = [[
-.......W
-.......W
-..W....W....W
-...W.......W
-......WWW
-.....WWWWW
-....WWWWWWW
-WWW.WWWWWWW.WWW
-....WWWWWWW
-.....WWWWW
-......WWW
-...W.......W
-..W....W....W
-.......W
-.......W
+......WW
+......WW
+..WW......WW
+..WW......WW
+.....WWWW
+....WWWWWW
+WW..WWWWWW..WW
+WW..WWWWWW..WW
+....WWWWWW
+.....WWWW
+..WW......WW
+..WW......WW
+......WW
+......WW
 ]],
 
 eye = [[
-....WW...WW
-..WWW.WWW.WWW
-.WWW.WWWWW.WWW
-WWWW.WWWWW.WWWW
-.WWW.WWWWW.WWW
-..WWW.WWW.WWW
-....WW...WW
+.....WWWWW
+...WWWWWWWWW
+.WWWW.....WWWW
+.WWWW.WWW.WWWW
+WWWWW.WWW.WWWWW
+.WWWW.WWW.WWWW
+.WWWW.....WWWW
+...WWWWWWWWW
+.....WWWWW
 ]],
 
 eyeoff = [[
-.W
-..W
-...W
-....W....WW
-..WW.W.WW.WWW
-.WWW..W.WW.WWW
-WWWW.W.W.W.WWWW
-.WWW.WW.W..WWW
-..WWW.WW.W.WW
-....WW....W
-...........W
-............W
-.............W
+WW
+.WW
+..WW
+...WW..WWW
+....WW.WWWWW
+.WWW.WW...WWWW
+.WWWW.WW..WWWW
+.WWWW..WW.WWWW
+.WWWW...WW.WWW
+.WWWW....WW.WW
+...WWWWWW.WW
+.....WWWW..WW
+............WW
+.............WW
 ]],
 }

@@ -3,49 +3,51 @@ return {
 sword = [[
 ............WW
 ...........WWW
-..........WWW
-.........WWW
-........WWW
-..W....WWW
-..WW..WWW
-...WWWWW
-....WWW
-...WWWWW
-..WW..WW
-.WW
-WW
+..........WWW.
+.........WWW..
+........WWW...
+.......WWW....
+.W....WWW.....
+.WW..WWW......
+..WWWWW.......
+...WWW........
+..WWWWW.......
+.WW..WW.......
+WWW...W.......
+WW............
 ]],
 
 swords = [[
 WW..........WW
 WWW........WWW
-.WWW......WWW
-..WWW....WWW
-...WWW..WWW
-....WWWWWW
-.....WWWW
-....WWWWWW
-...WWW..WWW
-.W.WW....WW.W
-.WWW......WWW
-..WW......WW
-.WW.W....W.WW
+.WWW......WWW.
+..WWW....WWW..
+...WWW..WWW...
+....WWWWWW....
+.....WWWW.....
+....WWWWWW....
+.W.WWW..WWW.W.
+.WWWW....WWWW.
+..WW......WW..
+.WWWW....WWWW.
+WWW........WWW
 WW..........WW
 ]],
 
 dagger = [[
-..........WW
-.........WWW
-........WWW
-.......WWW
-..W...WWW
-..WW.WWW
-...WWWW
-....WW
-...WWWW
-..WW..W
-.WW
-WW
+...WW...
+..WWWW..
+..WWWW..
+..WWWW..
+..WWWW..
+..WWWW..
+..WWWW..
+WWWWWWWW
+WWWWWWWW
+...WW...
+...WW...
+..WWWW..
+..WWWW..
 ]],
 
 axe = [[
@@ -66,36 +68,37 @@ WWWW.....WW
 ]],
 
 bow = [[
-.....WWW
-....WW.W
-...WW..W
-..WW...W
-..WW...W
-.WW....W
-.WW....W
-.WW....W
-.WW....W
-..WW...W
-..WW...W
-...WW..W
-....WW.W
-.....WWW
+WWWWWW........
+.WWWWWWW......
+..W...WWWW....
+...W....WWW...
+....W....WWW..
+.....W....WW..
+......W....WW.
+.......W...WW.
+........W...WW
+.........W..WW
+..........W.WW
+...........WWW
+............WW
+.............W
 ]],
 
 arrow = [[
-.......WWWWWWW
-........WWWWWW
 .........WWWWW
-........WWWWWW
-.......WWW.WWW
-......WWW...WW
-.....WWW.....W
-....WWW
-.W.WWW
-.WWWW
-..WW
-.WWWW
-WW.W
+..........WWWW
+...........WWW
+..........WWWW
+.........WW..W
+........WW....
+.......WW.....
+......WW......
+.....WW.......
+WW..WW........
+WWWWW.........
+.WWW..........
+WWWWW.........
+W..WW.........
 ]],
 
 shield = [[
@@ -115,53 +118,53 @@ WWWWW..WWWWW
 ]],
 
 spear = [[
-..........WWWW
-..........WWWW
+...........WWW
 .........WWWWW
-.........WWWW
-........WWW
-.......WWW
-......WWW
-.....WWW
-....WWW
-...WWW
-..WWW
-.WWW
-WWW
-WW
+........WWWWW.
+.........WWW..
+........WWWW..
+.......WW.W...
+......WW......
+.....WW.......
+....WW........
+...WW.........
+..WW..........
+.WW...........
+WW............
+W.............
 ]],
 
 hammer = [[
-WWWWWWWWWWWW
-WWWWWWWWWWWW
-WWWWWWWWWWWW
-WWWWWWWWWWWW
-.....WW
-.....WW
-.....WW
-.....WW
-.....WW
-.....WW
-.....WW
-....WWWW
-....WWWW
+.WWWWWWWWW....
+WWWWWWWWWWWWW.
+WWWWWWWWWWWWWW
+.WWWWWWWW..WWW
+....WWW.....WW
+....WWW.......
+....WWW.......
+....WWW.......
+....WWW.......
+....WWW.......
+....WWW.......
+....WWW.......
+....WWW.......
 ]],
 
 mace = [[
-......W
-...W.WWW.W
-....WWWWW
-..WWWWWWWWW
-...WWW.WWW
-.WWWW...WWWW
-...WWW.WWW
-..WWWWWWWWW
-....WWWWW
-...W.WWW.W
-......W
-......W
-......W
-.....WWW
+.........WW...
+.........WW...
+........WWWW..
+.......WWWWWW.
+......WWWWWWWW
+......WWWWWWWW
+.......WWWWWW.
+......WWWWWW..
+.....WW..WW...
+....WW........
+...WW.........
+..WW..........
+.WW...........
+WW............
 ]],
 
 scythe = [[
@@ -182,37 +185,36 @@ W........WW
 ]],
 
 staff = [[
-..........WWW
-.........WWWWW
-.........WW.WW
-.........WWWWW
-..........WWW
-.........WW
-........WW
-.......WW
-......WW
-.....WW
-....WW
-...WW
-..WW
-.WW
+.........WWWW.
+........W.WWWW
+........WWWWWW
+........WWWWWW
+.......WWWWWW.
+......WW......
+.....WW.......
+....WW........
+...WW.........
+..WW..........
+.WW...........
+WW............
+W.............
 ]],
 
 wand = [[
-...........W
-..........WWW
-.......WWWWWWWW
-........WWWWWW
-.........WWWW
-........WWW.W
-.......WWW
-......WWW
-.....WWW
-....WWW
-...WWW
-..WWW
-.WWW
-.WW
+..........W...
+..........W...
+.........WWW..
+.......WWWWWWW
+.........WWW..
+.......W..W...
+......WW..W...
+.....WW.......
+....WW........
+...WW.........
+..WW..........
+.WW...........
+WW............
+W.............
 ]],
 
 gun = [[
@@ -239,20 +241,20 @@ W
 ]],
 
 bomb = [[
-..........W.W
-.........W..W
-........WW.W
-.......WW
-.....WWWWW
-...WWWWWWWWW
-..WWWWWWWWWWW
-.WW.WWWWWWWWWW
-.W.WWWWWWWWWWW
-.WWWWWWWWWWWWW
-.WWWWWWWWWWWWW
-..WWWWWWWWWWW
-...WWWWWWWWW
-.....WWWWW
+............W.
+...........WWW
+.......WWWW.W.
+.......WWW....
+...WWWWW......
+..WW.WWWW.....
+.WW.WWWWWW....
+WW.WWWWWWWW...
+WW.WWWWWWWW...
+WWWWWWWWWWW...
+WWWWWWWWWWW...
+.WWWWWWWWW....
+..WWWWWWW.....
+...WWWWW......
 ]],
 
 grenade = [[
@@ -288,20 +290,20 @@ WW..WWWWWW..WW
 ]],
 
 crosshair = [[
-......WW
-......WW
-....WWWWWW
-...WW.WW.WW
-..WW......WW
-..W........W
+......WW......
+......WW......
+....WWWWWW....
+...WWWWWWWW...
+..WW..WW..WW..
+..WW......WW..
 WWWWW.WW.WWWWW
 WWWWW.WW.WWWWW
-..W........W
-..WW......WW
-...WW.WW.WW
-....WWWWWW
-......WW
-......WW
+..WW......WW..
+..WW..WW..WW..
+...WWWWWWWW...
+....WWWWWW....
+......WW......
+......WW......
 ]],
 
 shuriken = [[
@@ -367,5 +369,19 @@ bullet = [[
 ....WWWWWW
 ...WWWWWWWW
 ...WWWWWWWW
+]],
+
+helmet = [[
+....WWWW....
+..WWWWWWWW..
+.WWWWWWWWWW.
+.WWWWWWWWWW.
+WWWWWWWWWWWW
+WW........WW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWWWWWWWWW
+.WWWWWWWWWW.
 ]],
 }

@@ -226,6 +226,12 @@ function Library:CreateWindow(opts)
 	if opts.Font or opts.Roundness then Theme.Refresh() end
 	if opts.ReducedMotion ~= nil then self.ReducedMotion = opts.ReducedMotion end
 	if opts.Folder or opts.ConfigFolder then self.Folder = opts.Folder or opts.ConfigFolder end
+	-- the player's own theme, font, corners and scale from last time win over the script's defaults
+	if opts.RememberInterface ~= nil then self.RememberInterface = opts.RememberInterface end
+	if self.RememberInterface ~= false then
+		self:LoadSavedThemes()
+		self:LoadInterface()
+	end
 	if opts.IconRenderer then self.IconRenderer = opts.IconRenderer end
 	if opts.AutoIcons ~= nil then self.AutoIcons = opts.AutoIcons end
 	if opts.UseCanvasGroup ~= nil then self.UseCanvasGroup = opts.UseCanvasGroup end
@@ -463,6 +469,13 @@ function Library:CreateWindow(opts)
 	end
 	W.UIScale.Scale = self.Scale * 0.97
 	W.ScaleTween = Motion.Tween(W.UIScale, { Scale = self.Scale }, Motion.Slow)
+	-- the autoload config goes on once the script has built its elements; values for
+	-- elements made later still apply when they appear (Library.PendingFlags)
+	if opts.AutoLoad ~= false and opts.AutoLoadConfig ~= false then
+		task.defer(function()
+			if not self.Unloaded then self:LoadAutoload(true) end
+		end)
+	end
 	return W
 end
 
@@ -617,10 +630,19 @@ function WindowClass:SelectTab(tab)
 		tab.Shown = true
 		local queue = tab.ShowQueue
 		tab.ShowQueue = {}
-		for i = 1, #queue do
-			local ok, err = pcall(queue[i])
-			if not ok then warn("[Tessera] " .. tostring(err)) end
-		end
+		-- drawn a few milliseconds per frame, so a tab with hundreds of icons opens without a hitch
+		task.spawn(function()
+			local i = 1
+			while i <= #queue do
+				local start = os.clock()
+				repeat
+					local ok, err = pcall(queue[i])
+					if not ok then warn("[Tessera] " .. tostring(err)) end
+					i = i + 1
+				until i > #queue or os.clock() - start > 0.004
+				if i <= #queue then task.wait() end
+			end
+		end)
 	end
 	-- a tab filtered by an earlier search must be refreshed, even when the search is now empty
 	if (tab.FilterQuery or "") ~= self.SearchQuery then tab:ApplyFilter(self.SearchQuery) end
@@ -919,6 +941,22 @@ function SectionClass:SetCollapsed(collapsed)
 	self.Holder.Visible = not collapsed
 	if self.Chevron then
 		self.Chevron:SetIcon(collapsed and "chevron_right" or "chevron_down")
+	end
+	if not collapsed and self.ExpandQueue then
+		local queue = self.ExpandQueue
+		self.ExpandQueue = nil
+		for i = 1, #queue do Util.Fire(queue[i], self) end
+	end
+end
+
+-- Runs fn(section) now if the section is open, otherwise the first time it is opened.
+-- Lets a collapsed section skip building its contents until someone looks.
+function SectionClass:WhenExpanded(fn)
+	if not self.Collapsed then
+		fn(self)
+	else
+		self.ExpandQueue = self.ExpandQueue or {}
+		self.ExpandQueue[#self.ExpandQueue + 1] = fn
 	end
 end
 

@@ -41,13 +41,14 @@ WWWWWWWWWWWWWW
 
 image = [[
 WWWWWWWWWWWWWW
-W............W
-W........WW..W
-W........WW..W
-W....W.......W
-W...WWW......W
-W..WWWWW..W..W
-W.WWWWWWWWWW.W
+WWWWWWWWWWWWWW
+WW..........WW
+WW......WW..WW
+WW......WW..WW
+WW...W......WW
+WW..WWW..W..WW
+WW.WWWWWWWW.WW
+WWWWWWWWWWWWWW
 WWWWWWWWWWWWWW
 ]],
 
@@ -163,19 +164,19 @@ WWWWWWWWWWWW
 ]],
 
 layers = [[
-......WW
-....WWWWWW
-..WWWWWWWWWW
+......WW......
+....WWWWWW....
+..WWWWWWWWWW..
 WWWWWWWWWWWWWW
-..WWWWWWWWWW
-W...WWWWWW...W
-WWW...WW...WWW
-..WWW....WWW
-....WWWWWW
-W.....WW.....W
-WWW........WWW
-..WWW....WWW
-....WWWWWW
+..WWWWWWWWWW..
+....WWWWWW....
+WWWW..WW..WWWW
+..WWWW..WWWW..
+....WWWWWW....
+WWWW..WW..WWWW
+..WWWW..WWWW..
+....WWWWWW....
+......WW......
 ]],
 
 monitor = [[
@@ -218,16 +219,19 @@ WWWW....WWWW
 ]],
 
 mic = [[
-...WWWW
-..WWWWWW
-..WWWWWW
-..WWWWWW
-W.WWWWWW.W
-W..WWWW..W
-.W......W
-..WWWWWW
-....WW
-..WWWWWW
+....WWWW....
+...WWWWWW...
+...WWWWWW...
+...WWWWWW...
+WW.WWWWWW.WW
+WW.WWWWWW.WW
+WW..WWWW..WW
+.WW......WW.
+..WWWWWWWW..
+....WWWW....
+.....WW.....
+.....WW.....
+...WWWWWW...
 ]],
 
 video = [[
@@ -303,5 +307,22 @@ WWW.WWW.WWWW
 ...WWWWWW
 ....WWWW
 .....WW
+]],
+
+hand = [[
+...WW.......
+..WWWW......
+..WWWW......
+..WWWW......
+..WWWW.WW...
+..WWWW.WW.WW
+..WWWWWWWWWW
+..WWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+.WWWWWWWWWWW
+..WWWWWWWWW.
+...WWWWWWW..
+...WWWWWWW..
 ]],
 }

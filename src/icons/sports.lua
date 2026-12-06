@@ -121,4 +121,30 @@ cone = [[
 WWWWWWWWWWWWWW
 WWWWWWWWWWWWWW
 ]],
+
+dumbbell = [[
+..WW......WW..
+..WW......WW..
+WWWW......WWWW
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+WWWW......WWWW
+..WW......WW..
+..WW......WW..
+]],
+
+podium = [[
+......WW......
+.....WWWW.....
+....WWWWWW....
+.....WWWW.....
+.....W..W.....
+..............
+....WWWWWW....
+WWW.WWWWWW....
+WWW.WWWWWW.WWW
+WWW.WWWWWW.WWW
+WWW.WWWWWW.WWW
+WWW.WWWWWW.WWW
+]],
 }

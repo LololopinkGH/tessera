@@ -46,8 +46,10 @@ WW
 WW
 ..
 ..
+..
 WW
 WW
+..
 ..
 ..
 WW
@@ -55,23 +57,29 @@ WW
 ]],
 
 next = [[
-W.......WW
-WWW.....WW
-WWWWW...WW
-WWWWWWW.WW
-WWWWW...WW
-WWW.....WW
-W.......WW
+WW.......WW
+WWWW.....WW
+WWWWWW...WW
+WWWWWWWW.WW
+WWWWWWWWWWW
+WWWWWWWWWWW
+WWWWWWWW.WW
+WWWWWW...WW
+WWWW.....WW
+WW.......WW
 ]],
 
 previous = [[
-WW.......W
-WW.....WWW
-WW...WWWWW
-WW.WWWWWWW
-WW...WWWWW
-WW.....WWW
-WW.......W
+WW.......WW
+WW.....WWWW
+WW...WWWWWW
+WW.WWWWWWWW
+WWWWWWWWWWW
+WWWWWWWWWWW
+WW.WWWWWWWW
+WW...WWWWWW
+WW.....WWWW
+WW.......WW
 ]],
 
 expand = [[
@@ -105,170 +113,198 @@ WWWW....WWWW
 ]],
 
 sort = [[
-..WW
-.WWWW
-WWWWWW...WW
-..WW.....WW
-..WW.....WW
-..WW.....WW
-..WW...WWWWWW
-..WW....WWWW
-.........WW
+...WW....WW...
+..WWWW...WW...
+.WWWWWW..WW...
+WWWWWWWW.WW...
+WW.WW.WW.WW...
+...WW....WW...
+...WW....WW...
+...WW.WW.WW.WW
+...WW.WWWWWWWW
+...WW..WWWWWW.
+...WW...WWWW..
+...WW....WW...
 ]],
 
 login = [[
-.....WWWWWWW
-.....WWWWWWW
-...W......WW
-...WW.....WW
-WWWWWWWW..WW
-WWWWWWWW..WW
-...WW.....WW
-...W......WW
-.....WWWWWWW
-.....WWWWWWW
+........WWWWWW
+...WW...WWWWWW
+...WWW......WW
+....WWW.....WW
+.....WWW....WW
+WWWWWWWWW...WW
+WWWWWWWWW...WW
+.....WWW....WW
+....WWW.....WW
+...WWW......WW
+...WW...WWWWWW
+........WWWWWW
 ]],
 
 chevron_down = [[
-WW....WW
-WWW..WWW
-.WWWWWW
-..WWWW
-...WW
+WW......WW
+WWW....WWW
+.WWW..WWW.
+..WWWWWW..
+...WWWW...
+....WW....
 ]],
 
 chevron_up = [[
-...WW
-..WWWW
-.WWWWWW
-WWW..WWW
-WW....WW
+....WW....
+...WWWW...
+..WWWWWW..
+.WWW..WWW.
+WWW....WWW
+WW......WW
 ]],
 
 chevron_right = [[
-WW
-WWW
-.WWW
-..WWW
-..WWW
-.WWW
-WWW
-WW
+WW....
+WWW...
+.WWW..
+..WWW.
+...WWW
+...WWW
+..WWW.
+.WWW..
+WWW...
+WW....
 ]],
 
 chevron_left = [[
-...WW
-..WWW
-.WWW
-WWW
-WWW
-.WWW
-..WWW
-...WW
+....WW
+...WWW
+..WWW.
+.WWW..
+WWW...
+WWW...
+.WWW..
+..WWW.
+...WWW
+....WW
 ]],
 
 arrow_up = [[
-....WW
-...WWWW
-..WWWWWW
-.WWWWWWWW
-WWW.WW.WWW
-WW..WW..WW
-....WW
-....WW
-....WW
-....WW
+.....WW.....
+....WWWW....
+...WWWWWW...
+..WWWWWWWW..
+.WWW.WW.WWW.
+WWW..WW..WWW
+WW...WW...WW
+.....WW.....
+.....WW.....
+.....WW.....
+.....WW.....
+.....WW.....
 ]],
 
 arrow_down = [[
-....WW
-....WW
-....WW
-....WW
-WW..WW..WW
-WWW.WW.WWW
-.WWWWWWWW
-..WWWWWW
-...WWWW
-....WW
+.....WW.....
+.....WW.....
+.....WW.....
+.....WW.....
+.....WW.....
+WW...WW...WW
+WWW..WW..WWW
+.WWW.WW.WWW.
+..WWWWWWWW..
+...WWWWWW...
+....WWWW....
+.....WW.....
 ]],
 
 arrow_left = [[
-....WW
-...WWW
-..WWW
-.WWWWWWWWWW
-WWWWWWWWWWW
-.WWWWWWWWWW
-..WWW
-...WWW
-....WW
+.....WW.....
+....WWW.....
+...WWW......
+..WWW.......
+.WWW........
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+.WWW........
+..WWW.......
+...WWW......
+....WWW.....
+.....WW.....
 ]],
 
 arrow_right = [[
-......WW
-......WWW
-.......WWW
-WWWWWWWWWWW
+.....WW.....
+.....WWW....
+......WWW...
+.......WWW..
+........WWW.
 WWWWWWWWWWWW
-WWWWWWWWWWW
-.......WWW
-......WWW
-......WW
+WWWWWWWWWWWW
+........WWW.
+.......WWW..
+......WWW...
+.....WWW....
+.....WW.....
 ]],
 
 check = [[
-........WW
-.......WWW
-......WWW
-WW...WWW
-WWW.WWW
-.WWWWW
-..WWW
-...W
+..........WW
+.........WWW
+........WWW.
+WW.....WWW..
+WWW...WWW...
+.WWW.WWW....
+..WWWWW.....
+...WWW......
+....W.......
 ]],
 
 close = [[
-WW....WW
-WWW..WWW
-.WWWWWW
-..WWWW
-..WWWW
-.WWWWWW
-WWW..WWW
-WW....WW
+WW......WW
+WWW....WWW
+.WWW..WWW.
+..WWWWWW..
+...WWWW...
+...WWWW...
+..WWWWWW..
+.WWW..WWW.
+WWW....WWW
+WW......WW
 ]],
 
 plus = [[
-...WW
-...WW
-...WW
-WWWWWWWW
-WWWWWWWW
-...WW
-...WW
-...WW
+....WW....
+....WW....
+....WW....
+....WW....
+WWWWWWWWWW
+WWWWWWWWWW
+....WW....
+....WW....
+....WW....
+....WW....
 ]],
 
 minus = [[
-WWWWWWWW
-WWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
 ]],
 
 menu = [[
-WWWWWWWWWW
-WWWWWWWWWW
-..........
-WWWWWWWWWW
-WWWWWWWWWW
-..........
-WWWWWWWWWW
-WWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+............
+............
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+............
+............
+WWWWWWWWWWWW
+WWWWWWWWWWWW
 ]],
 
 dots = [[
-WW..WW..WW
-WW..WW..WW
+WW...WW...WW
+WW...WW...WW
 ]],
 
 search = [[
@@ -287,22 +323,28 @@ WWW...WWW
 ]],
 
 grip = [[
-......W
-.......
-....W.W
-.......
-..W.W.W
+......WW
+......WW
+........
+...WW.WW
+...WW.WW
+........
+WW.WW.WW
+WW.WW.WW
 ]],
 
 maximize = [[
-WWWWWWWWWW
-WWWWWWWWWW
-W........W
-W........W
-W........W
-W........W
-W........W
-WWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+WW........WW
+WW........WW
+WW........WW
+WW........WW
+WW........WW
+WW........WW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
 ]],
 
 copy = [[
@@ -332,16 +374,18 @@ WWW......WWW
 ]],
 
 trash = [[
-....WWWW
-.WWWWWWWWWW
-...........
-..WWWWWWWW
-..W.W..W.W
-..W.W..W.W
-..W.W..W.W
-..W.W..W.W
-..W.W..W.W
-..WWWWWWWW
+....WWWW....
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+............
+.WWWWWWWWWW.
+.WWW.WW.WWW.
+.WWW.WW.WWW.
+.WWW.WW.WWW.
+.WWW.WW.WWW.
+.WWW.WW.WWW.
+.WWWWWWWWWW.
+..WWWWWWWW..
 ]],
 
 dot = [[
@@ -354,12 +398,14 @@ WWWWWW
 ]],
 
 code = [[
-..W.....WW..W
-.WW.....W...WW
-WW.....WW....WW
-WW.....W.....WW
-.WW...WW....WW
-..W...W.....W
+........WW.....
+..WW....WW.WW..
+.WWW...WW..WWW.
+WWW....WW...WWW
+WWW...WW....WWW
+.WWW..WW...WWW.
+..WW.WW....WW..
+.....WW........
 ]],
 
 terminal = [[
@@ -380,6 +426,9 @@ WWWW
 WWWWWW
 WWWWWWWW
 WWWWWWWWWW
+WWWWWWWWWWW
+WWWWWWWWWWW
+WWWWWWWWWW
 WWWWWWWW
 WWWWWW
 WWWW
@@ -387,63 +436,71 @@ WW
 ]],
 
 pause = [[
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
-WWW...WWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
+WWWW..WWWW
 ]],
 
 stop = [[
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
-WWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
 ]],
 
 music = [[
-....WWWWWWW
-....WWWWWWW
-....W.....W
-....W.....W
-....W.....W
-....W.....W
-.WWWW..WWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
-.WWW...WWW
+...WWWWWWWWWW
+...WWWWWWWWWW
+...WW......WW
+...WW......WW
+...WW......WW
+...WW......WW
+...WW......WW
+.WWWW....WWWW
+WWWWW...WWWWW
+WWWWW...WWWWW
+.WWW.....WWW.
 ]],
 
 volume = [[
-.....W.....W
-....WW...W..W
-WWWWWW....W.W
-WWWWWW..W.W.W
-WWWWWW..W.W.W
-WWWWWW....W.W
-....WW...W..W
-.....W.....W
+.....W...WW..
+....WW....WW.
+...WWW.WW..WW
+WWWWWW..WW.WW
+WWWWWW..WW.WW
+WWWWWW..WW.WW
+WWWWWW..WW.WW
+...WWW.WW..WW
+....WW....WW.
+.....W...WW..
 ]],
 
 mute = [[
-.....W
-....WW
-WWWWWW.W...W
-WWWWWW..W.W
-WWWWWW...W
-WWWWWW..W.W
-....WW.W...W
-.....W
+.....W.......
+....WW.......
+...WWW.WW..WW
+WWWWWW..WWWW.
+WWWWWW...WW..
+WWWWWW...WW..
+WWWWWW..WWWW.
+...WWW.WW..WW
+....WW.......
+.....W.......
 ]],
 
 wifi = [[
@@ -460,13 +517,14 @@ WW..WWWWWW..WW
 ]],
 
 battery = [[
-WWWWWWWWWWWWW
-W...........W
-W.WWWWWWWW..WW
-W.WWWWWWWW..WW
-W.WWWWWWWW..WW
-W...........W
-WWWWWWWWWWWWW
+WWWWWWWWWWWW..
+WWWWWWWWWWWW..
+WW........WWWW
+WW.WWWWW..WWWW
+WW.WWWWW..WWWW
+WW........WWWW
+WWWWWWWWWWWW..
+WWWWWWWWWWWW..
 ]],
 
 chip = [[
@@ -508,52 +566,64 @@ WWWWWWWWW
 ]],
 
 bookmark = [[
-WWWWWWWW
-WWWWWWWW
-WWWWWWWW
-WWWWWWWW
-WWWWWWWW
-WWWWWWWW
-WWWWWWWW
-WWW..WWW
-WW....WW
-W......W
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWWWWWWWW
+WWWW..WWWW
+WWW....WWW
+WW......WW
+W........W
 ]],
 
 sliders = [[
-...WW
+..WW........
 WWWWWWWWWWWW
-...WW
-.........WW
 WWWWWWWWWWWW
-.........WW
-.....WW
+..WW........
+............
+.......WW...
 WWWWWWWWWWWW
-.....WW
+WWWWWWWWWWWW
+.......WW...
+............
+....WW......
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+....WW......
 ]],
 
 list = [[
-WW.WWWWWWWWW
-............
-WW.WWWWWWWWW
-............
-WW.WWWWWWWWW
-............
-WW.WWWWWWWWW
+WW..WWWWWWWWWW
+WW..WWWWWWWWWW
+..............
+..............
+WW..WWWWWWWWWW
+WW..WWWWWWWWWW
+..............
+..............
+WW..WWWWWWWWWW
+WW..WWWWWWWWWW
 ]],
 
 grid = [[
-WWWWW.WWWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
-...........
-WWWWW.WWWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
-WWWWW.WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+............
+............
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
+WWWWW..WWWWW
 ]],
 
 filter = [[
@@ -591,43 +661,47 @@ WW........WW
 ]],
 
 exit = [[
-WWWWWWW
-WWWWWWW
-WW.......W
-WW.......WW
-WW..WWWWWWWW
-WW..WWWWWWWW
-WW.......WW
-WW.......W
-WWWWWWW
-WWWWWWW
+WWWWWW........
+WWWWWW..WW....
+WW......WWW...
+WW.......WWW..
+WW........WWW.
+WW..WWWWWWWWWW
+WW..WWWWWWWWWW
+WW........WWW.
+WW.......WWW..
+WW......WWW...
+WWWWWW..WW....
+WWWWWW........
 ]],
 
 download = [[
-.....WW
-.....WW
-.....WW
-.....WW
-..WW.WW.WW
-...WWWWWW
-....WWWW
-.....WW
-W..........W
-W..........W
+.....WW.....
+.....WW.....
+.....WW.....
+.WW..WW..WW.
+.WWW.WW.WWW.
+..WWWWWWWW..
+...WWWWWW...
+....WWWW....
+.....WW.....
+WW........WW
+WWWWWWWWWWWW
 WWWWWWWWWWWW
 ]],
 
 upload = [[
-.....WW
-....WWWW
-...WWWWWW
-..WW.WW.WW
-.....WW
-.....WW
-.....WW
-.....WW
-W..........W
-W..........W
+.....WW.....
+....WWWW....
+...WWWWWW...
+..WWWWWWWW..
+.WWW.WW.WWW.
+.WW..WW..WW.
+.....WW.....
+.....WW.....
+............
+WW........WW
+WWWWWWWWWWWW
 WWWWWWWWWWWW
 ]],
 
@@ -659,18 +733,19 @@ WWWWWWWWWW
 ]],
 
 swap = [[
-........W
-........WW
-WWWWWWWWWWW
-WWWWWWWWWWW
-........WW
-........W
-..W
-.WW
-WWWWWWWWWWW
-WWWWWWWWWWW
-.WW
-..W
+........WW..
+........WWW.
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+........WWW.
+........WW..
+............
+..WW........
+.WWW........
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+.WWW........
+..WW........
 ]],
 
 server = [[
@@ -683,5 +758,33 @@ WWWWWWWWWWWW
 WW..WWWWW.WW
 WWWWWWWWWWWW
 WWWWWWWWWWWW
+]],
+
+ban = [[
+.....WWWW.....
+...WWWWWWWW...
+..WWW....WWW..
+.WWWW.....WWW.
+.WWWWW.....WW.
+WW..WWW.....WW
+WW...WWW....WW
+WW....WWW...WW
+WW.....WWW..WW
+.WW.....WWWWW.
+.WWW.....WWWW.
+..WWW....WWW..
+...WWWWWWWW...
+.....WWWW.....
+]],
+
+infinity = [[
+.WWW......WWW.
+WWWWW....WWWWW
+WW..WW..WW..WW
+WW...WWWW...WW
+WW...WWWW...WW
+WW..WW..WW..WW
+WWWWW....WWWWW
+.WWW......WWW.
 ]],
 }

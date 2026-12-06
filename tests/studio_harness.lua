@@ -253,6 +253,131 @@ Lib2:Unload()
 check("unload callbacks run once", calls == 1, calls)
 copy:Destroy()
 
+-- Themes, presets, configs and speed ------------------------------------------
+
+check("17 or more themes", #Library:GetThemes() >= 17, #Library:GetThemes())
+Library:SetTheme("Contrast")
+check("Contrast theme applies", Library.Theme.Current.Background == Color3.new(0, 0, 0) and Library.Options.Tessera_Theme.Value == "Contrast")
+Library:SetTheme("Graphite")
+
+local swatches = Library.Options.Tessera_AccentPresets
+swatches:Set("#46A0FF")
+check("accent preset sets the accent", Library.Theme.Current.Accent == Color3.fromRGB(70, 160, 255))
+check("accent picker follows the preset", Library.Options.Tessera_Accent.Value == Color3.fromRGB(70, 160, 255))
+Library:SetTheme("Graphite")
+check("presets ring follows a theme change", swatches.Value == Library.Theme.Current.Accent)
+
+Library.Theme.SetColor("Surface", "#202830")
+local okTheme = Library:SaveTheme("Harness theme")
+check("save a custom theme", okTheme and table.find(Library:GetThemes(), "Harness theme") ~= nil)
+Library:SetTheme("Ink")
+Library:SetTheme("Harness theme")
+check("custom theme keeps its colours", Library.Theme.Current.Surface == Color3.fromRGB(32, 40, 48))
+local themeCode = Library:ExportTheme()
+Library:DeleteTheme("Harness theme")
+check("delete a custom theme", table.find(Library:GetThemes(), "Harness theme") == nil and Library.Theme.Name == "Graphite")
+check("built-in themes cannot be deleted", (Library:DeleteTheme("Ink")) == false)
+local okImport, importedName = Library:ImportTheme(themeCode, "Harness import")
+check("import a theme code", okImport and Library.Theme.Name == "Harness import" and Library.Theme.Current.Surface == Color3.fromRGB(32, 40, 48), importedName)
+Library:DeleteTheme("Harness import")
+Library:SetTheme("Graphite")
+
+Library:AddConfigPreset("HarnessPreset", { NoFog = true, WalkSpeed = 30, AuraTargets = { "Pets" } })
+Toggles.NoFog:Set(false)
+local okPreset = Library:LoadConfig("HarnessPreset")
+check("config preset loads", okPreset and Toggles.NoFog.Value == true and Options.WalkSpeed.Value == 30 and Options.AuraTargets.Value.Pets == true)
+check("presets cannot be overwritten", (Library:SaveConfig("HarnessPreset")) == false)
+check("presets show in the config list", table.find(Library:ListConfigPresets(), "HarnessPreset") ~= nil)
+
+Options.WalkSpeed:Set(77)
+Library:ResetConfig()
+check("reset puts defaults back", Options.WalkSpeed.Value == 16 and Toggles.NoFog.Value == false, Options.WalkSpeed.Value)
+check("reset leaves the theme alone", Library.Theme.Name == "Graphite")
+
+Toggles.NoFog:Set(true)
+local cfgCode = Library:ExportConfig()
+check("config code leaves interface settings out", cfgCode ~= nil and string.find(cfgCode, "Tessera_", 1, true) == nil)
+Toggles.NoFog:Set(false)
+local okCfg = Library:ImportConfig(cfgCode)
+check("import a config code", okCfg and Toggles.NoFog.Value == true)
+check("bad config codes are refused", (Library:ImportConfig("not json")) == false)
+Toggles.NoFog:Set(false)
+
+local hasInterface = false
+for flag in pairs(Library:GetConfigData().flags) do
+	if string.sub(flag, 1, 8) == "Tessera_" then hasInterface = true end
+end
+check("configs leave interface settings out", not hasInterface)
+Library:ApplyConfigData({ flags = { Tessera_Theme = "Ink", NoFog = true } })
+check("an old config with a theme in it keeps the current theme", Library.Theme.Name == "Graphite" and Toggles.NoFog.Value == true)
+Toggles.NoFog:Set(false)
+Library:AddConfigPreset("PvP: Rage", { NoFog = true })
+check("preset names with odd characters load", (Library:LoadConfig("PvP: Rage")) == true and Toggles.NoFog.Value == true)
+Toggles.NoFog:Set(false)
+Library:ApplyConfigData({ flags = { HarnessHeld = true } })
+Library:ApplyConfigData({ flags = { NoFog = false } })
+local held = Lab:AddToggle("HarnessHeld", { Title = "Held", Default = false })
+check("a newer config drops values held for missing elements", held.Value == false)
+
+Library:ApplyConfigData({ flags = { HarnessLate = true } })
+local late = Lab:AddToggle("HarnessLate", { Title = "Made after the load", Default = false })
+check("a config applies to elements made later", late.Value == true)
+
+-- autoload runs by itself after the script builds, once
+local copy3 = game:GetService("ReplicatedStorage"):WaitForChild("Tessera"):Clone()
+local Lib3 = require(copy3)
+Lib3.MemoryConfigs.start = game:GetService("HttpService"):JSONEncode({ version = 1, flags = { AutoFlag = true } })
+Lib3.MemoryAutoload = "start"
+Lib3.MemoryPrefs = game:GetService("HttpService"):JSONEncode({ Theme = "Ocean", Colors = { Accent = "#FF0000" }, Roundness = 0.5, MenuKey = "K", Watermark = true })
+local W4 = Lib3:CreateWindow({ Title = "Harness autoload" })
+W4:AddSettingsTab()
+check("remembered menu key and watermark apply", W4.ToggleKey == "K" and Lib3.Options.Tessera_MenuKey.Value == "K" and Lib3.Watermark ~= nil and Lib3.Watermark.Visible == true)
+check("remembered interface applies at start", Lib3.Theme.Name == "Ocean" and Lib3.Theme.Current.Accent == Color3.fromRGB(255, 0, 0) and Lib3.Roundness == 0.5)
+local autoToggle = W4:AddTab({ Title = "One" }):AddToggle("AutoFlag", { Title = "Auto", Default = false })
+task.wait(0.2)
+check("autoload applies after the script builds", autoToggle.Value == true)
+check("autoload runs once", (Lib3:LoadAutoload()) == false)
+Lib3:SetRoundness(1)
+Lib3:SaveInterface()
+task.wait(0.8)
+check("interface settings are remembered", type(Lib3.MemoryPrefs) == "string" and string.find(Lib3.MemoryPrefs, '"Roundness":1', 1, true) ~= nil, Lib3.MemoryPrefs)
+Lib3:Unload()
+copy3:Destroy()
+
+-- icons ship as rectangles and big tabs draw over several frames
+check("built-in icons ship as rectangles", string.sub(Library.Icons.Sprites.skull.Packed or "", 1, 1) == "@")
+local spritesTab
+for i = 1, #Window.Tabs do
+	if Window.Tabs[i].Title == "Sprites" then spritesTab = Window.Tabs[i] end
+end
+local t0 = os.clock()
+Window:SelectTab(spritesTab)
+local openMs = (os.clock() - t0) * 1000
+check("the icon gallery tab opens without a long frame", openMs < 15, string.format("%.1f ms", openMs))
+task.wait(2)
+local drawn = 0
+for i = 1, #Gallery.Slots do
+	if Gallery.Slots[i].Icon then drawn = drawn + 1 end
+end
+check("every gallery icon is drawn soon after", drawn == #Gallery.Slots, drawn .. " / " .. #Gallery.Slots)
+Window:SelectTab(1)
+
+-- the theme editor is built the first time it is opened, then follows theme changes
+local editorSection
+for _, t in ipairs(Window.Tabs) do
+	for _, s in ipairs(t.Sections) do
+		if s.Title == "Theme editor" then editorSection = s end
+	end
+end
+check("theme editor waits until opened", Library.Options.Tessera_Color_Background == nil)
+editorSection:SetCollapsed(false)
+task.wait(0.1)
+check("theme editor builds when opened", Library.Options.Tessera_Color_Background ~= nil)
+Library:SetTheme("Ink")
+check("editor pickers follow the theme", Library.Options.Tessera_Color_Background.Value == Library.Theme.Current.Background)
+Library:SetTheme("Graphite")
+editorSection:SetCollapsed(true)
+
 Lab:SetVisible(false)
 
 local pass, fail = 0, 0

@@ -1,11 +1,14 @@
 -- Solid single-colour sprites: W is ink, . is empty. Cookie and donut are in generated.lua.
 return {
 cake = [[
-...W...W...W
-...W...W...W
+...W...W...W..
+..WW..WW..WW..
+..............
+..WW..WW..WW..
+..WW..WW..WW..
 WWWWWWWWWWWWWW
 WWWWWWWWWWWWWW
-W.WWW.WWWW.WWW
+W.WWW.WW.WWW.W
 WWWWWWWWWWWWWW
 ..............
 WWWWWWWWWWWWWW
@@ -72,18 +75,18 @@ WW..........WW
 ]],
 
 coffee = [[
-...W..W
-..W..W
-...W..W
-..............
-WWWWWWWWWW
-WWWWWWWWWWWW
+...W...W.....
+..WW..WW.....
+..W...W......
+.............
+WWWWWWWWWW...
+WWWWWWWWWWWW.
 WWWWWWWWWW.WW
 WWWWWWWWWW.WW
-WWWWWWWWWWWW
-.WWWWWWWWW
-..WWWWWWW
-WWWWWWWWWWW
+WWWWWWWWWWWW.
+.WWWWWWWWW...
+..WWWWWWW....
+WWWWWWWWWWW..
 ]],
 
 cheese = [[
@@ -97,5 +100,19 @@ WWWW.WWWW..WWW
 WWWWWWWWW..WWW
 WW..WWWWWWWWWW
 WWWWWWWWWWWWWW
+]],
+
+pumpkin = [[
+......WW......
+.....WW.......
+...WWWWWWWW...
+.WWWWWWWWWWWW.
+.WWW.WWWW.WWW.
+WWW...WW...WWW
+WWWWWWWWWWWWWW
+WW..........WW
+WWW.WW..WW.WWW
+.WWWWWWWWWWWW.
+...WWWWWWWW...
 ]],
 }

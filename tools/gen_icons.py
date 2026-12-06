@@ -194,30 +194,29 @@ def planet():
 
 
 def globe():
+    # solid disc; inside a 2px rim, an equator and one elliptical meridian are cut out
     g = circle13()
     for x, y in g.cells():
-        if g.px[y][x] and y in (3, 9) and 1 <= x <= 11:
+        if g.dist(x, y) >= 4.8:
+            continue
+        if y == 6:
             g.px[y][x] = False
-        if g.px[y][x] and y == 6:
-            g.px[y][x] = False
-    g.ring(3.0, 3.7, ink=False)
-    for y in range(13):
-        g.put(6, y, False)
-    g.disc(1.2, ink=False)
-    for x, y in g.cells():
-        if g.dist(x, y) > 6.4:
+        e = math.hypot((x - 6) / 2.4, (y - 6) / 4.8)
+        if 0.72 <= e <= 1.12:
             g.px[y][x] = False
     return g
 
 
 def compass():
+    # 2px ring; diamond needle on the diagonal, north half solid, south half hollow
     g = Grid(14)
-    g.ring(5.4, 6.9)
+    g.ring(4.9, 6.9)
     rot = math.radians(45)
     for x, y in g.cells():
         u = (x - 6.5) * math.cos(rot) + (y - 6.5) * math.sin(rot)
         v = -(x - 6.5) * math.sin(rot) + (y - 6.5) * math.cos(rot)
-        if abs(v) / 4.3 + abs(u) / 1.5 <= 1:
+        val = abs(v) / 4.6 + abs(u) / 2.5
+        if val <= 1 and (v < 0 or val > 0.55):
             g.px[y][x] = True
     return g
 
@@ -329,27 +328,43 @@ def moon():
 
 
 def sun():
-    g = Grid(15)
-    g.disc(3.6)
-    for k in range(8):
-        a = k * math.pi / 4
-        g.line(7 + 5.2 * math.cos(a), 7 + 5.2 * math.sin(a), 7 + 7.0 * math.cos(a), 7 + 7.0 * math.sin(a), True)
+    # round core with eight 2x2 rays
+    g = Grid(14)
+    g.disc(3.2)
+    for x0, y0 in [(6, 0), (6, 12), (0, 6), (12, 6), (2, 2), (10, 2), (2, 10), (10, 10)]:
+        g.stamp("XX\nXX", x0, y0, True)
     return g
 
 
-def eye(slash=False):
+def slash(g, last=13):
+    """A 2px diagonal (top-left to bottom-right) with a 1px gap on each side.
+    Slivers the gap leaves behind (pixels with at most one orthogonal neighbour) are removed."""
+    for x, y in g.cells():
+        k = x - y
+        if k in (-1, 2):
+            g.px[y][x] = False
+        elif k in (0, 1) and y <= last:
+            g.px[y][x] = True
+    changed = True
+    while changed:
+        changed = False
+        for x, y in g.cells():
+            if g.px[y][x] and x - y not in (0, 1):
+                n = sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                        if 0 <= x + dx < g.n and 0 <= y + dy < g.n and g.px[y + dy][x + dx])
+                if n <= 1:
+                    g.px[y][x] = False
+                    changed = True
+
+
+def eye(off=False):
     g = Grid(15)
     for x, y in g.cells():
-        if g.dist(x, y, 7, 13.6) <= 10.2 and g.dist(x, y, 7, 0.4) <= 10.2:
+        if g.dist(x, y, 7, 11.1) <= 8.6 and g.dist(x, y, 7, 2.9) <= 8.6:
             g.px[y][x] = True
-    g.ring(2.4, 3.3, ink=False)
-    if slash:
-        # an exact 1px diagonal with a 1px gap on each side
-        for x, y in g.cells():
-            if abs(x - y) == 1:
-                g.px[y][x] = False
-            elif x == y and 1 <= x <= 13:
-                g.px[y][x] = True
+    g.ring(1.9, 2.9, ink=False)
+    if off:
+        slash(g)
     return g
 
 
@@ -367,15 +382,16 @@ def gear():
 
 
 def radar():
+    # 2px ring, a quarter sweep, the centre and one blip
     g = Grid(14)
-    g.ring(5.7, 6.9)
+    g.ring(5.0, 6.9)
     for x, y in g.cells():
         d = g.dist(x, y)
         a = math.degrees(math.atan2(y - 6.5, x - 6.5))
-        if d <= 4.6 and -90 <= a <= -35:
+        if d <= 3.9 and -90 <= a <= 0:
             g.px[y][x] = True
-    g.disc(1.0)
-    g.stamp("XX\nXX", 8, 8, True)
+    g.stamp("XX\nXX", 6, 6, True)
+    g.stamp("XX\nXX", 3, 8, True)
     return g
 
 
@@ -391,29 +407,28 @@ def share():
     return g
 
 
+# same shape as `bell` in src/icons/social.lua
 BELL = """
-......XX
-.....XXXX
-....XXXXXX
-...XXXXXXXX
-...XXXXXXXX
-...XXXXXXXX
-..XXXXXXXXXX
-.XXXXXXXXXXXX
+......XX......
+....XXXXXX....
+...XXXXXXXX...
+..XXXXXXXXXX..
+..XXXXXXXXXX..
+..XXXXXXXXXX..
+..XXXXXXXXXX..
+.XXXXXXXXXXXX.
+XXXXXXXXXXXXXX
 XXXXXXXXXXXXXX
 ..............
-......XX
+.....XXXX.....
+......XX......
 """
 
 
 def belloff():
     g = Grid(14)
     g.stamp(BELL, 0, 1, True)
-    for x, y in g.cells():
-        if abs(x - y) == 1:
-            g.px[y][x] = False
-        elif x == y:
-            g.px[y][x] = True
+    slash(g, last=12)
     return g
 
 

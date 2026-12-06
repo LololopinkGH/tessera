@@ -512,9 +512,99 @@ Theme.Presets = {
 		Accent = rgb(191, 92, 40), AccentText = rgb(255, 255, 255),
 		Success = rgb(36, 150, 96), Warning = rgb(196, 128, 20), Danger = rgb(200, 50, 56),
 	},
+	Slate = {
+		Background = rgb(18, 20, 26), Sidebar = rgb(13, 15, 21), Surface = rgb(24, 26, 32),
+		Control = rgb(33, 35, 41), ControlHover = rgb(42, 44, 50), Slot = rgb(29, 31, 37),
+		Border = rgb(39, 41, 47), BorderStrong = rgb(57, 59, 65),
+		Text = rgb(234, 236, 240), TextSecondary = rgb(159, 161, 165), TextMuted = rgb(106, 108, 112),
+		Accent = rgb(138, 150, 255), AccentText = rgb(16, 16, 18),
+		Success = rgb(76, 195, 138), Warning = rgb(232, 163, 61), Danger = rgb(229, 72, 77),
+	},
+	Abyss = {
+		Background = rgb(7, 8, 9), Sidebar = rgb(3, 4, 5), Surface = rgb(13, 14, 15),
+		Control = rgb(22, 23, 24), ControlHover = rgb(31, 32, 33), Slot = rgb(18, 19, 20),
+		Border = rgb(26, 27, 28), BorderStrong = rgb(44, 45, 46),
+		Text = rgb(236, 237, 238), TextSecondary = rgb(161, 162, 163), TextMuted = rgb(108, 109, 110),
+		Accent = rgb(52, 211, 186), AccentText = rgb(16, 16, 18),
+		Success = rgb(70, 210, 140), Warning = rgb(240, 170, 60), Danger = rgb(240, 80, 86),
+	},
+	Dusk = {
+		Background = rgb(24, 19, 28), Sidebar = rgb(19, 14, 23), Surface = rgb(30, 25, 34),
+		Control = rgb(39, 34, 43), ControlHover = rgb(48, 43, 52), Slot = rgb(35, 30, 39),
+		Border = rgb(45, 40, 49), BorderStrong = rgb(63, 58, 67),
+		Text = rgb(238, 234, 241), TextSecondary = rgb(163, 159, 166), TextMuted = rgb(110, 106, 113),
+		Accent = rgb(186, 160, 255), AccentText = rgb(16, 16, 18),
+		Success = rgb(76, 195, 138), Warning = rgb(232, 163, 61), Danger = rgb(229, 72, 77),
+	},
+	Ocean = {
+		Background = rgb(12, 19, 30), Sidebar = rgb(7, 14, 25), Surface = rgb(18, 25, 36),
+		Control = rgb(27, 34, 45), ControlHover = rgb(36, 43, 54), Slot = rgb(23, 30, 41),
+		Border = rgb(33, 40, 51), BorderStrong = rgb(51, 58, 69),
+		Text = rgb(230, 236, 242), TextSecondary = rgb(155, 161, 167), TextMuted = rgb(102, 108, 114),
+		Accent = rgb(70, 160, 255), AccentText = rgb(16, 16, 18),
+		Success = rgb(76, 195, 138), Warning = rgb(232, 163, 61), Danger = rgb(229, 72, 77),
+	},
+	Crimson = {
+		Background = rgb(24, 20, 20), Sidebar = rgb(19, 15, 15), Surface = rgb(30, 26, 26),
+		Control = rgb(39, 35, 35), ControlHover = rgb(48, 44, 44), Slot = rgb(35, 31, 31),
+		Border = rgb(45, 41, 41), BorderStrong = rgb(63, 59, 59),
+		Text = rgb(239, 235, 235), TextSecondary = rgb(164, 160, 160), TextMuted = rgb(111, 107, 107),
+		Accent = rgb(236, 72, 96), AccentText = rgb(16, 16, 18),
+		Success = rgb(76, 195, 138), Warning = rgb(236, 166, 64), Danger = rgb(255, 118, 86),
+	},
+	Mint = {
+		Background = rgb(18, 23, 21), Sidebar = rgb(13, 18, 16), Surface = rgb(24, 29, 27),
+		Control = rgb(33, 38, 36), ControlHover = rgb(42, 47, 45), Slot = rgb(29, 34, 32),
+		Border = rgb(39, 44, 42), BorderStrong = rgb(57, 62, 60),
+		Text = rgb(234, 238, 236), TextSecondary = rgb(159, 163, 161), TextMuted = rgb(106, 110, 108),
+		Accent = rgb(96, 226, 170), AccentText = rgb(16, 16, 18),
+		Success = rgb(76, 195, 138), Warning = rgb(232, 163, 61), Danger = rgb(229, 72, 77),
+	},
+	Dune = {
+		Background = rgb(25, 23, 18), Sidebar = rgb(20, 18, 13), Surface = rgb(31, 29, 24),
+		Control = rgb(40, 38, 33), ControlHover = rgb(49, 47, 42), Slot = rgb(36, 34, 29),
+		Border = rgb(46, 44, 39), BorderStrong = rgb(64, 62, 57),
+		Text = rgb(240, 238, 233), TextSecondary = rgb(165, 163, 158), TextMuted = rgb(112, 110, 105),
+		Accent = rgb(226, 190, 124), AccentText = rgb(16, 16, 18),
+		Success = rgb(76, 195, 138), Warning = rgb(232, 163, 61), Danger = rgb(229, 72, 77),
+	},
+	Frost = {
+		Background = rgb(240, 243, 247), Sidebar = rgb(230, 234, 240), Surface = rgb(255, 255, 255),
+		Control = rgb(234, 238, 244), ControlHover = rgb(223, 228, 236), Slot = rgb(231, 235, 241),
+		Border = rgb(216, 222, 231), BorderStrong = rgb(188, 196, 209),
+		Text = rgb(19, 24, 33), TextSecondary = rgb(74, 84, 101), TextMuted = rgb(116, 126, 143),
+		Accent = rgb(37, 99, 235), AccentText = rgb(255, 255, 255),
+		Success = rgb(22, 150, 92), Warning = rgb(196, 124, 10), Danger = rgb(214, 48, 64),
+	},
+	Latte = {
+		Background = rgb(246, 241, 232), Sidebar = rgb(238, 231, 219), Surface = rgb(252, 249, 243),
+		Control = rgb(240, 234, 223), ControlHover = rgb(230, 222, 208), Slot = rgb(236, 229, 217),
+		Border = rgb(224, 215, 200), BorderStrong = rgb(196, 184, 164),
+		Text = rgb(38, 31, 24), TextSecondary = rgb(94, 82, 68), TextMuted = rgb(132, 119, 102),
+		Accent = rgb(88, 120, 50), AccentText = rgb(255, 255, 255),
+		Success = rgb(36, 140, 88), Warning = rgb(190, 120, 20), Danger = rgb(196, 52, 52),
+	},
+	Contrast = {
+		Background = rgb(0, 0, 0), Sidebar = rgb(0, 0, 0), Surface = rgb(10, 10, 10),
+		Control = rgb(28, 28, 28), ControlHover = rgb(44, 44, 44), Slot = rgb(20, 20, 20),
+		Border = rgb(84, 84, 84), BorderStrong = rgb(140, 140, 140),
+		Text = rgb(255, 255, 255), TextSecondary = rgb(214, 214, 214), TextMuted = rgb(168, 168, 168),
+		Accent = rgb(255, 214, 10), AccentText = rgb(0, 0, 0),
+		Success = rgb(64, 224, 128), Warning = rgb(255, 170, 0), Danger = rgb(255, 86, 86),
+	},
 }
 
-Theme.Order = { "Graphite", "Ink", "Moss", "Ember", "Rose", "Mono", "Paper" }
+Theme.Keys = {
+	"Background", "Sidebar", "Surface", "Control", "ControlHover", "Slot", "Border", "BorderStrong",
+	"Text", "TextSecondary", "TextMuted", "Accent", "AccentText", "Success", "Warning", "Danger",
+}
+Theme.BuiltIn = {}
+for name in pairs(Theme.Presets) do Theme.BuiltIn[name] = true end
+
+Theme.Order = {
+	"Graphite", "Ink", "Slate", "Ocean", "Abyss", "Moss", "Mint", "Ember", "Dune", "Crimson", "Rose", "Dusk",
+	"Mono", "Contrast", "Paper", "Frost", "Latte",
+}
 Theme.Name = "Graphite"
 Theme.Current = {}
 -- Strong keys on purpose: Roblox can drop a weak-table entry for an Instance that is
@@ -598,15 +688,24 @@ function Theme.Set(theme)
 	Theme.Refresh()
 end
 
--- color: a Color3 or a hex string ("#4F8CFF")
-function Theme.SetColor(key, color)
+-- color: a Color3 or a hex string ("#4F8CFF"). batched: repaint once at the end of the
+-- frame, for colour pickers that change a key many times a second.
+function Theme.SetColor(key, color, batched)
 	if type(color) == "string" then color = Util.FromHex(color) end
 	if typeof(color) ~= "Color3" then
 		warn("[Tessera] " .. tostring(key) .. " needs a Color3 or hex string")
 		return
 	end
 	Theme.Current[key] = color
-	Theme.Refresh()
+	if not batched then
+		Theme.Refresh()
+	elseif not Theme.RefreshQueued then
+		Theme.RefreshQueued = true
+		task.defer(function()
+			Theme.RefreshQueued = false
+			Theme.Refresh()
+		end)
+	end
 end
 
 -- Forgets instances and icons that have been destroyed.
@@ -655,31 +754,46 @@ local function isGlyph(data)
 	return string.find(data, "[^%.W]") == nil
 end
 
--- Built-in sprites are stored as "#" plus a 64-digit hex bitmask (one bit per pixel)
--- and decoded the first time they are drawn.
-local function decodeMask(hex)
-	local out = {}
-	for i = 2, #hex do
-		local n = tonumber(string.sub(hex, i, i), 16) or 0
-		for b = 3, 0, -1 do
-			out[#out + 1] = (math.floor(n / 2 ^ b) % 2 == 1) and "W" or "."
-		end
+-- Built-in sprites ship as "@" plus four hex digits per rectangle (x, y, w-1, h-1).
+-- The build works out the fewest rectangles, so drawing one needs no pixel work here.
+local function decodeRects(packed)
+	local rects = {}
+	for i = 2, #packed - 3, 4 do
+		rects[#rects + 1] = {
+			tonumber(string.sub(packed, i, i), 16) + 1,
+			tonumber(string.sub(packed, i + 1, i + 1), 16) + 1,
+			tonumber(string.sub(packed, i + 2, i + 2), 16) + 1,
+			tonumber(string.sub(packed, i + 3, i + 3), 16) + 1,
+			1,
+		}
 	end
-	return table.concat(out)
+	return rects
 end
 
 for name, data in pairs(SpriteData) do
-	if string.sub(data, 1, 1) == "#" then
+	if string.sub(data, 1, 1) == "@" then
 		Icons.Sprites[name] = { W = 16, H = 16, Packed = data, Glyph = true }
 	else
 		Icons.Sprites[name] = { W = 16, H = 16, Data = data, Glyph = isGlyph(data) }
 	end
 end
 
+-- Pixel string for a sprite (only the image renderer and colour styles need it).
 function Icons.Data(sp)
 	if not sp.Data then
-		sp.Data = decodeMask(sp.Packed)
-		sp.Packed = nil
+		local W = sp.W
+		local cells = {}
+		for i = 1, W * sp.H do cells[i] = "." end
+		local rects = decodeRects(sp.Packed)
+		for r = 1, #rects do
+			local q = rects[r]
+			for y = q[2], q[2] + q[4] - 1 do
+				for x = q[1], q[1] + q[3] - 1 do
+					cells[(y - 1) * W + x] = "W"
+				end
+			end
+		end
+		sp.Data = table.concat(cells)
 	end
 	return sp.Data
 end
@@ -739,7 +853,7 @@ Icons.Aliases = {
 	inventory = "backpack", bag = "backpack", items = "backpack", item = "backpack", storage = "backpack",
 	trade = "swap", trading = "swap", exchange = "swap", switch = "swap",
 	vip = "crown", premium = "crown", owner = "crown", admin = "crown", king = "crown", royal = "crown", boss = "crown",
-	rank = "trophy", ranks = "trophy", leaderboard = "trophy", win = "trophy", wins = "trophy", champion = "trophy",
+	rank = "trophy", ranks = "trophy", leaderboard = "podium", win = "trophy", wins = "trophy", champion = "trophy",
 	achievement = "medal", achievements = "medal", badge = "medal", badges = "medal",
 	quest = "scroll", quests = "scroll", mission = "scroll", missions = "scroll", task = "scroll", tasks = "scroll",
 	lore = "scroll", story = "scroll", contract = "scroll", contracts = "scroll",
@@ -809,7 +923,7 @@ Icons.Aliases = {
 	leave = "exit", quit = "exit", logout = "exit", kick = "exit",
 	network = "wifi", ping = "wifi", connection = "wifi", internet = "wifi",
 	fps = "chip", cpu = "chip", performance = "chip", optimize = "chip", optimization = "chip", lag = "chip", hardware = "chip",
-	random = "dice", luck = "dice", gamble = "dice", gambling = "dice", roll = "dice", rng = "dice", casino = "dice",
+	random = "dice", luck = "clover", gamble = "dice", gambling = "dice", roll = "dice", rng = "dice", casino = "dice",
 	server = "server", servers = "server", serverhop = "server", hop = "server", hosting = "server",
 	rejoin = "refresh", reset = "refresh", reload = "refresh", restart = "refresh", refresh = "refresh",
 	misc = "dots", miscellaneous = "dots", other = "dots", extra = "dots", extras = "dots", more = "dots",
@@ -903,6 +1017,16 @@ Icons.Aliases = {
 	undo = "undo", redo = "redo", external = "external", open = "external", next = "next", skip = "next",
 	previous = "previous", back = "previous", fullscreen = "expand", expand = "expand", shrink = "shrink",
 	collapse = "shrink", sort = "sort", login = "login", join = "login", signin = "login",
+	sparkle = "sparkles", shiny = "sparkles", glow = "sparkles", particles = "sparkles", glitter = "sparkles", twinkle = "sparkles",
+	lucky = "clover", fourleaf = "clover", shamrock = "clover", fortune = "clover",
+	interact = "hand", grab = "hand", tap = "hand", press = "hand", touch = "hand", poke = "hand",
+	banned = "ban", unban = "ban", forbidden = "ban", prohibited = "ban", denied = "ban", blacklist = "ban",
+	gym = "dumbbell", muscle = "dumbbell", lift = "dumbbell", workout = "dumbbell", weights = "dumbbell", fitness = "dumbbell",
+	ranking = "podium", rankings = "podium", winners = "podium", placement = "podium", standings = "podium",
+	infinite = "infinity", unlimited = "infinity", endless = "infinity", inf = "infinity", forever = "infinity",
+	tshirt = "shirt", clothing = "shirt", clothes = "shirt", outfit = "shirt", cosmetic = "shirt", apparel = "shirt",
+	halloween = "pumpkin", jackolantern = "pumpkin", spooky = "pumpkin", autumn = "pumpkin",
+	knight = "helmet", headgear = "helmet", spartan = "helmet", warrior = "helmet", helm = "helmet",
 }
 
 function Icons.Exists(name)
@@ -1169,6 +1293,15 @@ function Icons.Rects(name, style)
 	if cached then return cached end
 	local sp = Icons.Sprites[name]
 	if not sp then return nil end
+	if sp.Packed then
+		local rects = decodeRects(sp.Packed)
+		if style == "Color" then
+			for i = 1, #rects do rects[i][5] = Icons.Palette.W end
+		end
+		local result = { W = sp.W, H = sp.H, Rects = rects }
+		Icons.RectCache[cacheKey] = result
+		return result
+	end
 	local W, H, data = sp.W, sp.H, Icons.Data(sp)
 	local palette = Icons.Palette
 	if style == "Color" then

@@ -118,18 +118,20 @@ WWWWW
 ]],
 
 anchor = [[
-.....WW
-....W..W
-.....WW
-...WWWWWW
-.....WW
-.....WW
-.....WW
-W....WW....W
+....WWWW....
+...WW..WW...
+...WW..WW...
+....WWWW....
+.WWWWWWWWWW.
+.WWWWWWWWWW.
+.....WW.....
+.....WW.....
+.....WW.....
 WW...WW...WW
-.WW..WW..WW
-..WWWWWWWW
-....WWWW
+WWW..WW..WWW
+.WWW.WW.WWW.
+..WWWWWWWW..
+....WWWW....
 ]],
 
 speedometer = [[

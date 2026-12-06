@@ -142,16 +142,20 @@ WWWWWWWWWWWW
 ]],
 
 ring = [[
-....WWWW
-...WW..WW
-....WWWW
-..WWWWWWWW
-.WW......WW
-WW........WW
-WW........WW
-WW........WW
-.WW......WW
-..WWWWWWWW
+...WWWWWW...
+..WWWWWWWW..
+...WWWWWW...
+....WWWW....
+............
+..WWWWWWWW..
+.WWW....WWW.
+.WW......WW.
+.WW......WW.
+.WW......WW.
+.WW......WW.
+.WWW....WWW.
+..WWWWWWWW..
+...WWWWWW...
 ]],
 
 scroll = [[
@@ -401,5 +405,19 @@ WWWWWWWWWWWWWW
 WW....W...WWWW
 WWWWWWWWWWWWWW
 .WWWWWWWWWWWW
+]],
+
+shirt = [[
+...WWW..WWW...
+.WWWWWWWWWWWW.
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+.WWWWWWWWWWWW.
+...WWWWWWWW...
+...WWWWWWWW...
+...WWWWWWWW...
+...WWWWWWWW...
+...WWWWWWWW...
+...WWWWWWWW...
 ]],
 }

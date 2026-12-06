@@ -513,18 +513,48 @@ function Library:_EnsureFolders()
 		if isfolder and makefolder then
 			if not isfolder(self.Folder) then makefolder(self.Folder) end
 			if not isfolder(self.Folder .. "/configs") then makefolder(self.Folder .. "/configs") end
+			if not isfolder(self.Folder .. "/themes") then makefolder(self.Folder .. "/themes") end
 		end
 	end)
+end
+
+-- Copies text where the executor allows it. Returns true when it did.
+local function Clipboard(text)
+	local fn = setclipboard or toclipboard
+	if type(fn) ~= "function" then return false end
+	return (pcall(fn, text))
+end
+
+-- Reads and decodes a JSON file (or the in-memory copy where there are no files).
+function Library:_ReadJson(path, memory)
+	local json = memory
+	if HasFiles() then
+		local ok, exists = pcall(isfile, path)
+		if not ok or not exists then return nil end
+		local read, content = pcall(readfile, path)
+		if not read then return nil end
+		json = content
+	end
+	if type(json) ~= "string" then return nil end
+	local ok, data = pcall(function() return HttpService:JSONDecode(json) end)
+	if ok then return data end
+	return nil
 end
 
 function Library:_ConfigPath(name)
 	return self.Folder .. "/configs/" .. name .. ".json"
 end
 
+-- Interface settings (theme, accent, font, scale, keys, overlays) are remembered on their
+-- own (SaveInterface), so configs never carry them and loading one never changes them.
+local function IsInterfaceFlag(flag)
+	return string.sub(flag, 1, 8) == "Tessera_"
+end
+
 function Library:GetConfigData()
 	local data = { version = 1, flags = {} }
 	for flag, el in pairs(self.Flags) do
-		if el.Save and el.Serialize then
+		if el.Save and el.Serialize and not IsInterfaceFlag(flag) then
 			data.flags[flag] = { type = el.Type, value = el:Serialize() }
 		end
 	end
@@ -533,23 +563,25 @@ end
 
 function Library:ApplyConfigData(data)
 	if type(data) ~= "table" or type(data.flags) ~= "table" then return false, "Config file is damaged" end
+	-- a new config replaces values still waiting for their elements
+	self.PendingFlags = {}
 	local order = {}
-	for flag in pairs(data.flags) do order[#order + 1] = flag end
-	-- the theme goes first so a saved accent is not reset by it
-	table.sort(order, function(a, b)
-		if a == "Tessera_Theme" then return b ~= "Tessera_Theme" end
-		if b == "Tessera_Theme" then return false end
-		return a < b
-	end)
+	for flag in pairs(data.flags) do
+		if not IsInterfaceFlag(flag) then order[#order + 1] = flag end
+	end
+	table.sort(order)
 	for i = 1, #order do
 		local flag = order[i]
 		local entry = data.flags[flag]
+		local v = entry
+		if type(entry) == "table" and entry.type ~= nil then v = entry.value end
 		local el = self.Flags[flag]
 		if el and el.Save and el.Deserialize then
-			local v = entry
-			if type(entry) == "table" and entry.type ~= nil then v = entry.value end
 			local ok, err = pcall(el.Deserialize, el, v)
 			if not ok then warn("[Tessera] could not load " .. flag .. ": " .. tostring(err)) end
+		elseif not el then
+			-- applied when an element with this flag is created
+			self.PendingFlags[flag] = v
 		end
 	end
 	return true
@@ -558,23 +590,24 @@ end
 function Library:SaveConfig(name)
 	name = CleanName(name)
 	if name == "" then return false, "Enter a config name" end
+	if self.ConfigPresets[name] then return false, name .. " is a built-in preset, pick another name" end
 	local ok, json = pcall(function() return HttpService:JSONEncode(self:GetConfigData()) end)
 	if not ok then return false, tostring(json) end
 	if HasFiles() then
 		self:_EnsureFolders()
 		local wrote, err = pcall(writefile, self:_ConfigPath(name), json)
 		if not wrote then return false, tostring(err) end
-		self:_IndexConfig(name, true)
+		self:_IndexFile("configs", name, true)
 	else
 		self.MemoryConfigs[name] = json
 	end
 	return true
 end
 
--- Executors without listfiles cannot list the folder, so saved names are also kept in an index file.
-function Library:_ReadIndex()
+-- Executors without listfiles cannot list a folder, so saved names are also kept in an index file.
+function Library:_ReadIndex(kind)
 	local names = {}
-	local path = self.Folder .. "/configs/index.txt"
+	local path = self.Folder .. "/" .. kind .. "/index.txt"
 	local ok, exists = pcall(isfile, path)
 	if ok and exists then
 		local read, content = pcall(readfile, path)
@@ -587,35 +620,56 @@ function Library:_ReadIndex()
 	return names
 end
 
-function Library:_IndexConfig(name, present)
+function Library:_IndexFile(kind, name, present)
 	if type(listfiles) == "function" then return end
-	local names = self:_ReadIndex()
+	local names = self:_ReadIndex(kind)
 	local out = {}
 	for i = 1, #names do
 		if names[i] ~= name then out[#out + 1] = names[i] end
 	end
 	if present then out[#out + 1] = name end
-	pcall(writefile, self.Folder .. "/configs/index.txt", table.concat(out, "\n"))
+	pcall(writefile, self.Folder .. "/" .. kind .. "/index.txt", table.concat(out, "\n"))
+end
+
+function Library:_ListFiles(kind, memory)
+	local out = {}
+	if HasFiles() and type(listfiles) == "function" then
+		self:_EnsureFolders()
+		local ok, files = pcall(listfiles, self.Folder .. "/" .. kind)
+		if ok and type(files) == "table" then
+			for i = 1, #files do
+				local name = string.match(files[i], "([^/\\]+)%.json$")
+				if name then out[#out + 1] = name end
+			end
+		end
+	elseif HasFiles() then
+		out = self:_ReadIndex(kind)
+	else
+		for name in pairs(memory) do out[#out + 1] = name end
+	end
+	table.sort(out)
+	return out
 end
 
 function Library:LoadConfig(name)
 	name = CleanName(name)
 	if name == "" then return false, "Pick a config" end
-	local json
-	if HasFiles() then
-		local path = self:_ConfigPath(name)
-		local ok, exists = pcall(isfile, path)
-		if not ok or not exists then return false, "Config not found" end
-		local read, content = pcall(readfile, path)
-		if not read then return false, tostring(content) end
-		json = content
-	else
-		json = self.MemoryConfigs[name]
-		if not json then return false, "Config not found" end
+	local data = self:_ReadJson(self:_ConfigPath(name), self.MemoryConfigs[name])
+	if data == nil then
+		if not self.ConfigPresets[name] then
+			local exists = self.MemoryConfigs[name] ~= nil
+			if HasFiles() then
+				local ok, found = pcall(isfile, self:_ConfigPath(name))
+				exists = ok and found == true
+			end
+			return false, exists and "Config file is damaged" or "Config not found"
+		end
+		data = self.ConfigPresets[name]
 	end
-	local ok, data = pcall(function() return HttpService:JSONDecode(json) end)
-	if not ok then return false, "Config file is damaged" end
-	return self:ApplyConfigData(data)
+	local ok, err = self:ApplyConfigData(data)
+	if ok then self.LoadedConfig = name end
+	if self._RefreshConfigList then self._RefreshConfigList() end
+	return ok, err
 end
 
 function Library:DeleteConfig(name)
@@ -629,36 +683,83 @@ function Library:DeleteConfig(name)
 			local okCheck, found = pcall(isfile, path)
 			if okCheck then exists = found == true end
 		end
+		if not exists and self.ConfigPresets[name] then return false, "Built-in presets cannot be deleted" end
 		-- a file that is already gone still leaves the list
 		if exists then
 			local ok, err = pcall(delfile, path)
 			if not ok then return false, tostring(err) end
 		end
-		self:_IndexConfig(name, false)
+		self:_IndexFile("configs", name, false)
 	else
+		if not self.MemoryConfigs[name] and self.ConfigPresets[name] then return false, "Built-in presets cannot be deleted" end
 		self.MemoryConfigs[name] = nil
 	end
 	return true
 end
 
 function Library:ListConfigs()
+	return self:_ListFiles("configs", self.MemoryConfigs)
+end
+
+Library.ConfigPresets = {}
+Library.ConfigPresetOrder = {}
+
+-- Ready-made configs a script ships with. values: { FlagName = value } in the form each
+-- element saves (true, 42, "Head", { "A", "B" }, { Key = "E", Mode = "Hold" }, "#FF0000"),
+-- or a table from GetConfigData. Presets load like saved configs and cannot be overwritten.
+function Library:AddConfigPreset(name, values)
+	if type(name) ~= "string" or type(values) ~= "table" then return end
+	name = CleanName(name)
+	if name == "" then return end
+	local data = values
+	if type(values.flags) ~= "table" then data = { version = 1, flags = values } end
+	if not self.ConfigPresets[name] then
+		self.ConfigPresetOrder[#self.ConfigPresetOrder + 1] = name
+	end
+	self.ConfigPresets[name] = data
+	if self._RefreshConfigList then self._RefreshConfigList() end
+end
+
+function Library:ListConfigPresets()
 	local out = {}
-	if HasFiles() and type(listfiles) == "function" then
-		self:_EnsureFolders()
-		local ok, files = pcall(listfiles, self.Folder .. "/configs")
-		if ok and type(files) == "table" then
-			for i = 1, #files do
-				local name = string.match(files[i], "([^/\\]+)%.json$")
-				if name then out[#out + 1] = name end
+	for i = 1, #self.ConfigPresetOrder do out[i] = self.ConfigPresetOrder[i] end
+	return out
+end
+
+-- Puts every saved element back to the value it was created with. Interface settings
+-- (theme, keys, scale) are not part of configs and stay as they are.
+function Library:ResetConfig()
+	self.PendingFlags = {}
+	for flag, el in pairs(self.Flags) do
+		if el.Save and el.Deserialize and not IsInterfaceFlag(flag) then
+			local v = el.DefaultValue
+			if v ~= nil or el.Type == "Dropdown" or el.Type == "ItemSlots" then
+				local ok, err = pcall(el.Deserialize, el, v)
+				if not ok then warn("[Tessera] could not reset " .. flag .. ": " .. tostring(err)) end
 			end
 		end
-	elseif HasFiles() then
-		out = self:_ReadIndex()
-	else
-		for name in pairs(self.MemoryConfigs) do out[#out + 1] = name end
 	end
-	table.sort(out)
-	return out
+	self.LoadedConfig = nil
+	if self._RefreshConfigList then self._RefreshConfigList() end
+	return true
+end
+
+-- The current settings as text to share; interface choices (theme, keys, scale) are left out.
+-- Returns the text and whether it was copied to the clipboard.
+function Library:ExportConfig()
+	local data = self:GetConfigData()
+	local ok, json = pcall(function() return HttpService:JSONEncode(data) end)
+	if not ok then return nil, false end
+	return json, Clipboard(json)
+end
+
+function Library:ImportConfig(text)
+	if type(text) ~= "string" or string.gsub(text, "%s", "") == "" then return false, "Paste a config code first" end
+	local ok, data = pcall(function() return HttpService:JSONDecode(text) end)
+	if not ok or type(data) ~= "table" then return false, "That is not a config code" end
+	local applied, err = self:ApplyConfigData(data)
+	if self._RefreshConfigList then self._RefreshConfigList() end
+	return applied, err
 end
 
 function Library:SetAutoload(name)
@@ -669,6 +770,7 @@ function Library:SetAutoload(name)
 	else
 		self.MemoryAutoload = name
 	end
+	if self._RefreshConfigList then self._RefreshConfigList() end
 end
 
 function Library:GetAutoload()
@@ -685,85 +787,230 @@ function Library:GetAutoload()
 	return self.MemoryAutoload
 end
 
-function Library:LoadAutoload()
+-- Loads the autoload config once per session. CreateWindow calls this by itself right after
+-- the script has built its elements; calling it earlier or again is harmless.
+function Library:LoadAutoload(announce)
+	if self.AutoloadDone then return false, "Already loaded" end
 	local name = self:GetAutoload()
-	if name then return self:LoadConfig(name) end
-	return false, "No autoload set"
+	if not name then return false, "No autoload set" end
+	self.AutoloadDone = true
+	local ok, err = self:LoadConfig(name)
+	if announce then
+		if ok then
+			self:Notify({ Title = "Loaded " .. name, Content = "Your autoload config", Icon = "save", Type = "Success", Duration = 3 })
+		else
+			self:Notify({ Title = "Could not load " .. name, Content = err, Type = "Error", Duration = 4 })
+		end
+	end
+	return ok, err
+end
+
+------------------------------------------------------------------------
+-- Saved themes and remembered interface settings
+------------------------------------------------------------------------
+
+Library.MemoryThemes = {}
+
+local function ThemeData(name)
+	local t = { Name = name }
+	for i = 1, #Theme.Keys do
+		local k = Theme.Keys[i]
+		t[k] = "#" .. Util.ToHex(Theme.Current[k])
+	end
+	return t
+end
+
+function Library:_ThemePath(name)
+	return self.Folder .. "/themes/" .. name .. ".json"
+end
+
+function Library:ListSavedThemes()
+	return self:_ListFiles("themes", self.MemoryThemes)
+end
+
+-- Adds the player's saved themes to the theme list.
+function Library:LoadSavedThemes()
+	local names = self:ListSavedThemes()
+	for i = 1, #names do
+		local data = self:_ReadJson(self:_ThemePath(names[i]), self.MemoryThemes[names[i]])
+		if type(data) == "table" and not Theme.BuiltIn[names[i]] then
+			data.Name = nil
+			self:AddTheme(names[i], data)
+		end
+	end
+	return names
+end
+
+-- Saves the colours on screen as a named theme and adds it to the list.
+function Library:SaveTheme(name)
+	name = CleanName(name)
+	if name == "" then return false, "Enter a theme name" end
+	if Theme.BuiltIn[name] then return false, name .. " is a built-in theme, pick another name" end
+	local data = ThemeData(name)
+	local ok, json = pcall(function() return HttpService:JSONEncode(data) end)
+	if not ok then return false, tostring(json) end
+	if HasFiles() then
+		self:_EnsureFolders()
+		local wrote, err = pcall(writefile, self:_ThemePath(name), json)
+		if not wrote then return false, tostring(err) end
+		self:_IndexFile("themes", name, true)
+	else
+		self.MemoryThemes[name] = json
+	end
+	data.Name = nil
+	self:AddTheme(name, data)
+	Theme.Name = name
+	self:_SyncThemeControls()
+	self:SaveInterface()
+	return true
+end
+
+function Library:DeleteTheme(name)
+	name = CleanName(name)
+	if Theme.BuiltIn[name] then return false, "Built-in themes cannot be deleted" end
+	if not Theme.Presets[name] then return false, "Theme not found" end
+	if HasFiles() then
+		if type(delfile) ~= "function" then return false, "This executor cannot delete files" end
+		local ok, err = pcall(delfile, self:_ThemePath(name))
+		if not ok then return false, tostring(err) end
+		self:_IndexFile("themes", name, false)
+	else
+		self.MemoryThemes[name] = nil
+	end
+	local current = Theme.Name == name
+	Theme.Presets[name] = nil
+	local i = table.find(Theme.Order, name)
+	if i then table.remove(Theme.Order, i) end
+	if current then self:SetTheme("Graphite") end
+	local picker = self.Options.Tessera_Theme
+	if picker then picker:SetValues(Theme.Order) end
+	self:SaveInterface()
+	return true
+end
+
+-- The colours on screen as a short text code. Returns the text and whether it was copied.
+function Library:ExportTheme()
+	local ok, json = pcall(function() return HttpService:JSONEncode(ThemeData(Theme.Name)) end)
+	if not ok then return nil, false end
+	return json, Clipboard(json)
+end
+
+-- Applies a theme code from ExportTheme and adds it to the list. Returns ok and the name used.
+function Library:ImportTheme(text, name)
+	if type(text) ~= "string" or string.gsub(text, "%s", "") == "" then return false, "Paste a theme code first" end
+	local ok, data = pcall(function() return HttpService:JSONDecode(text) end)
+	if not ok or type(data) ~= "table" then return false, "That is not a theme code" end
+	local colors, n = {}, 0
+	for i = 1, #Theme.Keys do
+		local k = Theme.Keys[i]
+		local c = type(data[k]) == "string" and Util.FromHex(data[k]) or nil
+		if c then
+			colors[k] = c
+			n = n + 1
+		end
+	end
+	if n == 0 then return false, "That theme code has no colours" end
+	name = CleanName(name or data.Name or "")
+	if name == "" then name = "Imported" end
+	if Theme.BuiltIn[name] then name = name .. " (imported)" end
+	self:AddTheme(name, colors)
+	self:SetTheme(name)
+	self:SaveInterface()
+	return true, name
+end
+
+function Library:_PrefsPath()
+	return self.Folder .. "/interface.json"
+end
+
+-- Theme colours, font, corners, motion and a scale the player picked.
+function Library:GetInterfaceData()
+	local data = ThemeData(Theme.Name)
+	local colors = {}
+	for i = 1, #Theme.Keys do colors[Theme.Keys[i]] = data[Theme.Keys[i]] end
+	local prefs = self.InterfacePrefs or {}
+	local function opt(flag, fallback)
+		local el = self.Flags[flag]
+		if el then return el.Value end
+		return fallback
+	end
+	return {
+		version = 1, Theme = Theme.Name, Colors = colors, Font = Fonts.SansName,
+		Roundness = self.Roundness, ReducedMotion = self.ReducedMotion,
+		Scale = self.ManualScale and self.Scale or nil,
+		MenuKey = opt("Tessera_MenuKey", prefs.MenuKey),
+		KeybindList = opt("Tessera_KeybindList", prefs.KeybindList),
+		Watermark = opt("Tessera_Watermark", prefs.Watermark),
+	}
+end
+
+-- Remembers the interface settings for next time (written half a second after the last change).
+function Library:SaveInterface()
+	if self.RememberInterface == false or self._PrefsQueued then return end
+	self._PrefsQueued = true
+	task.delay(0.5, function()
+		self._PrefsQueued = false
+		if self.Unloaded then return end
+		local ok, json = pcall(function() return HttpService:JSONEncode(self:GetInterfaceData()) end)
+		if not ok then return end
+		if HasFiles() then
+			self:_EnsureFolders()
+			pcall(writefile, self:_PrefsPath(), json)
+		else
+			self.MemoryPrefs = json
+		end
+	end)
+end
+
+-- Applies the remembered interface settings. CreateWindow calls this before drawing.
+function Library:LoadInterface()
+	local data = self:_ReadJson(self:_PrefsPath(), self.MemoryPrefs)
+	if type(data) ~= "table" then return false end
+	self.InterfacePrefs = data -- the settings tab reads the menu key and overlays from here
+	if type(data.Colors) == "table" then
+		local t = { Name = type(data.Theme) == "string" and data.Theme or "Custom" }
+		for k, v in pairs(data.Colors) do t[k] = v end
+		Theme.Set(t)
+	end
+	if type(data.Font) == "string" then
+		local fam = Fonts.Family(data.Font, nil)
+		if fam then
+			Fonts.SansName = data.Font
+			Fonts.Build(fam)
+		end
+	end
+	if type(data.Roundness) == "number" then self.Roundness = Util.Clamp(data.Roundness, 0, 3) end
+	if type(data.ReducedMotion) == "boolean" then self.ReducedMotion = data.ReducedMotion end
+	if type(data.Scale) == "number" then
+		self.ManualScale = true
+		self:SetScale(Util.Clamp(data.Scale, 0.5, 1.5))
+	end
+	Theme.Refresh()
+	return true
 end
 
 ------------------------------------------------------------------------
 -- Settings tab
 ------------------------------------------------------------------------
 
+-- Accent colours offered as one-click presets in the settings tab.
+Library.AccentPresets = {
+	"#F2B544", "#F07F3C", "#E5484D", "#F080A8", "#BAA0FF", "#8A96FF",
+	"#46A0FF", "#5EC8F0", "#34D3BA", "#4CC38A", "#9BD15B", "#ECECEC",
+}
+
+local EditorKeys = {
+	{ "Background", "Background" }, { "Sidebar", "Sidebar" }, { "Surface", "Cards" }, { "Control", "Controls" },
+	{ "ControlHover", "Controls on hover" }, { "Slot", "Item slots" }, { "Border", "Borders" }, { "BorderStrong", "Strong borders" },
+	{ "Text", "Text" }, { "TextSecondary", "Secondary text" }, { "TextMuted", "Muted text" }, { "AccentText", "Text on accent" },
+	{ "Success", "Success" }, { "Warning", "Warning" }, { "Danger", "Danger" },
+}
+
 function WindowClass:AddSettingsTab(opts)
 	opts = opts or {}
 	local lib = self.Library
 	local win = self
-	local tab = self:AddTab({ Title = opts.Title or "Settings", Icon = opts.Icon or "gear", Description = opts.Description or "Theme, keys and saved configs" })
-
-	local ui = tab:AddSection({ Title = "Interface", Icon = "palette", Column = 1 })
-	local accent
-	ui:AddDropdown("Tessera_Theme", {
-		Title = "Theme", Values = Theme.Order, Default = Theme.Name,
-		Callback = function(name)
-			Theme.Set(name)
-			if accent then accent:Set(Theme.Current.Accent, nil, true) end
-		end,
-	})
-	accent = ui:AddColorPicker("Tessera_Accent", {
-		Title = "Accent", Default = Theme.Current.Accent,
-		Callback = function(c) Theme.SetColor("Accent", c) end,
-	})
-	ui:AddKeybind("Tessera_MenuKey", {
-		Title = "Menu key", Description = "Shows and hides this window", Default = KeyName(self.ToggleKey), HideFromList = true,
-		ChangedCallback = function(key)
-			if key ~= "None" then win.ToggleKey = key end
-		end,
-	})
-	ui:AddSlider("Tessera_Scale", {
-		Title = "Interface scale", Min = 50, Max = 150, Step = 5, Suffix = "%", Default = math.floor(lib.Scale * 100 + 0.5),
-		Finished = function(v)
-			lib.ManualScale = true
-			lib:SetScale(v / 100)
-		end,
-	})
-	local fontNames = {}
-	for i = 1, #Fonts.Choices do fontNames[i] = Fonts.Choices[i][1] end
-	ui:AddDropdown("Tessera_Font", {
-		Title = "Font", Values = fontNames, Default = Fonts.SansName,
-		Callback = function(name) lib:SetFont(name) end,
-	})
-	ui:AddSlider("Tessera_Roundness", {
-		Title = "Corner roundness", Min = 0, Max = 200, Step = 10, Suffix = "%", Default = math.floor(lib.Roundness * 100 + 0.5),
-		Finished = function(v) lib:SetRoundness(v / 100) end,
-	})
-	ui:AddToggle("Tessera_ReducedMotion", {
-		Title = "Reduced motion", Description = "Shorter, smaller animations", Default = lib.ReducedMotion,
-		Callback = function(v) lib.ReducedMotion = v end,
-	})
-	ui:AddToggle("Tessera_KeybindList", {
-		Title = "Keybind list", Default = false,
-		Callback = function(v) lib:SetKeybindListVisibility(v) end,
-	})
-	ui:AddToggle("Tessera_Watermark", {
-		Title = "Watermark", Default = false,
-		Callback = function(v)
-			if v and not lib.Watermark then
-				lib:SetWatermark(win.Title .. "  {fps} fps  {ping} ms")
-			end
-			lib:SetWatermarkVisibility(v)
-		end,
-	})
-
-	local cfg = tab:AddSection({ Title = "Configs", Icon = "save", Column = 2 })
-	local nameBox = cfg:AddInput({ Title = "Config name", Placeholder = "farming-setup" })
-	local list = cfg:AddDropdown({ Title = "Saved configs", Values = lib:ListConfigs(), AllowNull = true, Placeholder = "None saved yet" })
-	local autoLabel
-	local function refreshList()
-		list:SetValues(lib:ListConfigs())
-		local a = lib:GetAutoload()
-		autoLabel:SetTitle("Autoload: " .. (a or "off"))
-	end
+	local tab = self:AddTab({ Title = opts.Title or "Settings", Icon = opts.Icon or "gear", Description = opts.Description or "Theme, configs and keys" })
 	local function report(ok, err, done, failed)
 		if ok then
 			lib:Notify({ Title = done, Icon = "save", Type = "Success", Duration = 3 })
@@ -771,25 +1018,175 @@ function WindowClass:AddSettingsTab(opts)
 			lib:Notify({ Title = failed, Content = err, Type = "Error", Duration = 4 })
 		end
 	end
+
+	-- Appearance -------------------------------------------------------------
+	local look = tab:AddSection({ Title = "Appearance", Icon = "palette", Column = 1 })
+	look:AddDropdown("Tessera_Theme", {
+		Title = "Theme", Values = Theme.Order, Default = Theme.Name, Searchable = true, MaxVisible = 8,
+		Callback = function(name)
+			if not name then return end
+			Theme.Set(name)
+			lib:_SyncThemeControls(lib.Options.Tessera_Theme)
+			lib:SaveInterface()
+		end,
+	})
+	look:AddColorPicker("Tessera_Accent", {
+		Title = "Accent", Default = Theme.Current.Accent,
+		Callback = function(c)
+			Theme.SetColor("Accent", c, true)
+			local sw = lib.Options.Tessera_AccentPresets
+			if sw then sw:Set(c, true) end
+			lib:SaveInterface()
+		end,
+	})
+	look:AddSwatches("Tessera_AccentPresets", {
+		Title = "Accent presets", Colors = lib.AccentPresets, Default = Theme.Current.Accent, Save = false,
+		Callback = function(c)
+			Theme.SetColor("Accent", c)
+			local accent = lib.Options.Tessera_Accent
+			if accent then accent:Set(c, nil, true) end
+			lib:SaveInterface()
+		end,
+	})
+	local fontNames = {}
+	for i = 1, #Fonts.Choices do fontNames[i] = Fonts.Choices[i][1] end
+	look:AddDropdown("Tessera_Font", {
+		Title = "Font", Values = fontNames, Default = Fonts.SansName,
+		Callback = function(name)
+			lib:SetFont(name)
+			lib:SaveInterface()
+		end,
+	})
+	look:AddSlider("Tessera_Roundness", {
+		Title = "Corner roundness", Min = 0, Max = 200, Step = 10, Suffix = "%", Default = math.floor(lib.Roundness * 100 + 0.5),
+		Finished = function(v)
+			lib:SetRoundness(v / 100)
+			lib:SaveInterface()
+		end,
+	})
+	look:AddSlider("Tessera_Scale", {
+		Title = "Interface scale", Min = 50, Max = 150, Step = 5, Suffix = "%", Default = math.floor(lib.Scale * 100 + 0.5),
+		Finished = function(v)
+			lib.ManualScale = true
+			lib:SetScale(v / 100)
+			lib:SaveInterface()
+		end,
+	})
+	look:AddToggle("Tessera_ReducedMotion", {
+		Title = "Reduced motion", Description = "Shorter, smaller animations", Default = lib.ReducedMotion,
+		Callback = function(v)
+			lib.ReducedMotion = v
+			lib:SaveInterface()
+		end,
+	})
+
+	-- Theme editor -----------------------------------------------------------
+	local editor = tab:AddSection({ Title = "Theme editor", Icon = "brush", Column = 1, Collapsible = true, Collapsed = true })
+	-- built the first time the section is opened
+	editor:WhenExpanded(function()
+		editor:AddLabel({ Title = "Colours change as you pick them. Save them as a theme to keep them in the list.", Color = "TextMuted" })
+		for i = 1, #EditorKeys do
+			local key, title = EditorKeys[i][1], EditorKeys[i][2]
+			editor:AddColorPicker("Tessera_Color_" .. key, {
+				Title = title, Default = Theme.Current[key], Save = false,
+				Callback = function(c)
+					Theme.SetColor(key, c, true)
+					lib:SaveInterface()
+				end,
+			})
+		end
+		local themeName = editor:AddInput({ Title = "Theme name", Placeholder = "my theme" })
+		local saveTheme = editor:AddButton({
+			Title = "Save theme", Icon = "save", Style = "Primary",
+			Callback = function()
+				local name = themeName.Value ~= "" and themeName.Value or Theme.Name
+				local ok, err = lib:SaveTheme(name)
+				report(ok, err, "Saved theme " .. name, "Could not save the theme")
+			end,
+		})
+		saveTheme:AddButton({
+			Title = "Delete", Style = "Danger", Confirm = "Click again",
+			Callback = function()
+				local name = themeName.Value ~= "" and themeName.Value or Theme.Name
+				local ok, err = lib:DeleteTheme(name)
+				report(ok, err, "Deleted theme " .. name, "Could not delete the theme")
+			end,
+		})
+		local themeCode = editor:AddInput({ Title = "Theme code", Placeholder = "Paste a code to import it" })
+		local copyTheme = editor:AddButton({
+			Title = "Copy code", Icon = "copy",
+			Callback = function()
+				local text, copied = lib:ExportTheme()
+				if copied then
+					lib:Notify({ Title = "Theme code copied", Content = "Share it so others can import it", Icon = "copy", Duration = 3 })
+				elseif text then
+					themeCode:Set(text, true)
+					lib:Notify({ Title = "Copy the code from the box", Content = "This executor cannot copy text", Duration = 4 })
+				end
+			end,
+		})
+		copyTheme:AddButton({
+			Title = "Import",
+			Callback = function()
+				local ok, nameOrErr = lib:ImportTheme(themeCode.Value, themeName.Value ~= "" and themeName.Value or nil)
+				report(ok, nameOrErr, "Imported " .. tostring(nameOrErr), "Could not import")
+				if ok then themeCode:Set("", true) end
+			end,
+		})
+	end)
+
+	-- Configs ---------------------------------------------------------------
+	local cfg = tab:AddSection({ Title = "Configs", Icon = "save", Column = 2 })
+	local list = cfg:AddDropdown({ Title = "Config", Values = {}, AllowNull = true, Searchable = true, Placeholder = "Pick a config" })
+	local nameBox = cfg:AddInput({ Title = "Name", Placeholder = "farming-setup" })
+	local status = cfg:AddLabel({ Title = "", Color = "TextMuted" })
+	local function refreshList()
+		local values = {}
+		local saved = lib:ListConfigs()
+		for i = 1, #lib.ConfigPresetOrder do values[#values + 1] = lib.ConfigPresetOrder[i] end
+		for i = 1, #saved do
+			if not lib.ConfigPresets[saved[i]] then values[#values + 1] = saved[i] end
+		end
+		list:SetValues(values)
+		local lines = { "Autoload: " .. (lib:GetAutoload() or "off") }
+		if lib.LoadedConfig then lines[#lines + 1] = "Loaded: " .. lib.LoadedConfig end
+		status:SetTitle(table.concat(lines, "  ·  "))
+	end
+	lib._RefreshConfigList = refreshList
+	-- names are cleaned the same way SaveConfig cleans them, so "farm " is "farm"
 	local function picked()
-		if nameBox.Value ~= "" then return nameBox.Value end
+		if CleanName(nameBox.Value) ~= "" then return CleanName(nameBox.Value) end
 		return list.Value or ""
 	end
+	local armed, armedAt = nil, 0
 	local saveBtn = cfg:AddButton({
 		Title = "Save", Icon = "save", Style = "Primary",
 		Callback = function()
 			local name = picked()
+			-- replacing a saved config takes a second click
+			if table.find(lib:ListConfigs(), name) and (armed ~= name or os.clock() - armedAt > 3) then
+				armed, armedAt = name, os.clock()
+				lib:Notify({ Title = "Replace " .. name .. "?", Content = "Click Save again to overwrite it", Icon = "save", Type = "Warning", Duration = 3 })
+				return
+			end
+			armed = nil
 			local ok, err = lib:SaveConfig(name)
 			report(ok, err, "Saved " .. name, "Could not save")
-			refreshList()
+			if ok then
+				lib.LoadedConfig = name
+				refreshList()
+				list:Set(name, true)
+				nameBox:Set("", true)
+			end
 		end,
 	})
 	saveBtn:AddButton({
 		Title = "Load",
 		Callback = function()
-			local name = list.Value or nameBox.Value or ""
+			local name = list.Value or CleanName(nameBox.Value)
 			local ok, err = lib:LoadConfig(name)
 			report(ok, err, "Loaded " .. name, "Could not load")
+			refreshList()
 		end,
 	})
 	local delBtn = cfg:AddButton({
@@ -798,6 +1195,8 @@ function WindowClass:AddSettingsTab(opts)
 			local name = list.Value or ""
 			local ok, err = lib:DeleteConfig(name)
 			report(ok, err, "Deleted " .. name, "Could not delete")
+			if ok and lib:GetAutoload() == name then lib:SetAutoload("") end
+			if ok and lib.LoadedConfig == name then lib.LoadedConfig = nil end
 			refreshList()
 		end,
 	})
@@ -805,18 +1204,74 @@ function WindowClass:AddSettingsTab(opts)
 		Title = "Autoload",
 		Callback = function()
 			local name = list.Value or ""
-			if name == "" then
+			if name == "" or lib:GetAutoload() == name then
 				lib:SetAutoload("")
 				lib:Notify({ Title = "Autoload turned off", Duration = 3 })
 			else
 				lib:SetAutoload(name)
-				lib:Notify({ Title = "Autoload set to " .. name, Type = "Success", Duration = 3 })
+				lib:Notify({ Title = "Autoload set to " .. name, Content = "It loads every time the script starts", Type = "Success", Duration = 3 })
 			end
 			refreshList()
 		end,
 	})
-	autoLabel = cfg:AddLabel("Autoload: off")
+	local code = cfg:AddInput({ Title = "Config code", Placeholder = "Paste a code to import it" })
+	local copyBtn = cfg:AddButton({
+		Title = "Copy code", Icon = "copy",
+		Callback = function()
+			local text, copied = lib:ExportConfig()
+			if copied then
+				lib:Notify({ Title = "Config code copied", Content = "Interface settings are not included", Icon = "copy", Duration = 3 })
+			elseif text then
+				code:Set(text, true)
+				lib:Notify({ Title = "Copy the code from the box", Content = "This executor cannot copy text", Duration = 4 })
+			end
+		end,
+	})
+	copyBtn:AddButton({
+		Title = "Import",
+		Callback = function()
+			local ok, err = lib:ImportConfig(code.Value)
+			report(ok, err, "Imported the config", "Could not import")
+			if ok then code:Set("", true) end
+		end,
+	})
+	cfg:AddButton({
+		Title = "Reset to defaults", Style = "Ghost", Confirm = "Click again to reset",
+		Callback = function()
+			lib:ResetConfig()
+			lib:Notify({ Title = "Settings reset", Content = "Every option is back to its default", Duration = 3 })
+			refreshList()
+		end,
+	})
 	refreshList()
+
+	-- Keys and overlays -------------------------------------------------------
+	local prefs = lib.RememberInterface ~= false and lib.InterfacePrefs or {}
+	local keys = tab:AddSection({ Title = "Keys and overlays", Icon = "keyboard", Column = 2 })
+	local menuKey = type(prefs.MenuKey) == "string" and prefs.MenuKey ~= "None" and prefs.MenuKey or KeyName(self.ToggleKey)
+	if menuKey ~= KeyName(self.ToggleKey) then win.ToggleKey = menuKey end
+	keys:AddKeybind("Tessera_MenuKey", {
+		Title = "Menu key", Description = "Shows and hides this window", Default = menuKey, HideFromList = true,
+		ChangedCallback = function(key)
+			if key ~= "None" then win.ToggleKey = key end
+			lib:SaveInterface()
+		end,
+	})
+	local function showKeybinds(v)
+		lib:SetKeybindListVisibility(v)
+		lib:SaveInterface()
+	end
+	local function showWatermark(v)
+		if v and not lib.Watermark then
+			lib:SetWatermark(win.Title .. "  {fps} fps  {ping} ms")
+		end
+		lib:SetWatermarkVisibility(v)
+		lib:SaveInterface()
+	end
+	keys:AddToggle("Tessera_KeybindList", { Title = "Keybind list", Default = prefs.KeybindList == true, Callback = showKeybinds })
+	keys:AddToggle("Tessera_Watermark", { Title = "Watermark", Default = prefs.Watermark == true, Callback = showWatermark })
+	if prefs.KeybindList == true then lib:SetKeybindListVisibility(true) end
+	if prefs.Watermark == true then showWatermark(true) end
 
 	local session = tab:AddSection({ Title = "Session", Icon = "power", Column = 2 })
 	session:AddButton({
@@ -861,18 +1316,31 @@ end
 -- Public helpers and unload
 ------------------------------------------------------------------------
 
+-- theme: a name from GetThemes() or a table of colours (Color3 or hex) with an optional Name.
 function Library:SetTheme(theme)
 	Theme.Set(theme)
-	local picker = self.Options.Tessera_Theme
-	if picker and type(theme) == "string" then picker:Set(theme, true) end
-	local accent = self.Options.Tessera_Accent
-	if accent then accent:Set(Theme.Current.Accent, nil, true) end
+	self:_SyncThemeControls()
 end
 
 function Library:SetAccent(color)
 	Theme.SetColor("Accent", color)
+	self:_SyncThemeControls()
+end
+
+-- Keeps the settings tab in step with a theme change made anywhere else.
+function Library:_SyncThemeControls(skip)
+	local picker = self.Options.Tessera_Theme
+	if picker and picker ~= skip and picker.Value ~= Theme.Name and table.find(Theme.Order, Theme.Name) then
+		picker:Set(Theme.Name, true)
+	end
 	local accent = self.Options.Tessera_Accent
-	if accent then accent:Set(Theme.Current.Accent, nil, true) end
+	if accent and accent ~= skip then accent:Set(Theme.Current.Accent, nil, true) end
+	local swatches = self.Options.Tessera_AccentPresets
+	if swatches and swatches ~= skip then swatches:Set(Theme.Current.Accent, true) end
+	for i = 1, #Theme.Keys do
+		local p = self.Options["Tessera_Color_" .. Theme.Keys[i]]
+		if p and p ~= skip then p:Set(Theme.Current[Theme.Keys[i]], nil, true) end
+	end
 end
 
 -- name: an Enum.Font name ("Gotham"), a name from Fonts.Choices or a font family path.
@@ -894,12 +1362,18 @@ function Library:SetRoundness(amount)
 	self.Roundness = Util.Clamp(tonumber(amount) or 1, 0, 3)
 	Theme.Refresh()
 end
+-- colors: any theme keys as Color3 or hex; missing keys come from Graphite.
 function Library:AddTheme(name, colors)
 	local t = {}
 	for k, v in pairs(Theme.Presets.Graphite) do t[k] = v end
-	for k, v in pairs(colors) do t[k] = v end
+	for k, v in pairs(colors) do
+		if type(v) == "string" then v = Util.FromHex(v) end
+		if typeof(v) == "Color3" then t[k] = v end
+	end
 	Theme.Presets[name] = t
 	if not table.find(Theme.Order, name) then Theme.Order[#Theme.Order + 1] = name end
+	local picker = self.Options.Tessera_Theme
+	if picker then picker:SetValues(Theme.Order) end
 	return t
 end
 function Library:GetThemes() return Theme.Order end
@@ -941,6 +1415,12 @@ function Library:Unload()
 	self.Listening = nil
 	self.OpenDialog = nil
 	self.UnloadCallbacks = {}
+	self.PendingFlags = {}
+	self.ConfigPresets = {}
+	self.ConfigPresetOrder = {}
+	self._RefreshConfigList = nil
+	self.AutoloadDone = false
+	self.LoadedConfig = nil
 	-- emptied in place: scripts keep references to these tables
 	for _, t in ipairs({ self.Flags, self.Toggles, self.Options }) do
 		for k in pairs(t) do t[k] = nil end

@@ -81,32 +81,35 @@ WWWWWWWWWWWWWW
 ]],
 
 apple = [[
-.......W.WWW
-.......WWWW
-..WWWW.W.WWW
-.WWWWWWWWWWWW
+.........WW...
+.......WWWW...
+......WW......
+...WWW..WWW...
+..WWWWWWWWWW..
+.WWWWWWWWWWWW.
+.WW.WWWWWWWWW.
 WW.WWWWWWWWWWW
-W.WWWWWWWWWWWW
 WWWWWWWWWWWWWW
-WWWWWWWWWWWWWW
-.WWWWWWWWWWWW
-.WWWWWWWWWWWW
-..WWWW..WWWW
+.WWWWWWWWWWWW.
+.WWWWWWWWWWWW.
+..WWWWWWWWWW..
+...WWW..WWW...
 ]],
 
 carrot = [[
-.........W...W
-..........W.WW
-...........WW
-.......WWWWW
-......WWWWWW
-.....WWWW.W
-....WWWWWW
-...WWW.WW
-...WWWWW
-..WWWW
-.WWW
-WW
+.........WW...
+.........WW.WW
+..........WWWW
+.......WWWWW..
+......WWWWWW..
+.....WWWWWW...
+.....WWWW.W...
+....WWWWWW....
+...WWW.WW.....
+...WWWWW......
+..WWWW........
+.WWW..........
+WW............
 ]],
 
 bread = [[
@@ -229,21 +232,19 @@ drop = [[
 ]],
 
 snow = [[
-.......W
-.....W.W.W
-......WWW
-..W....W....W
-...W...W...W
-....W..W..W
-.....W.W.W
-WWWWWWWWWWWWWWW
-.....W.W.W
-....W..W..W
-...W...W...W
-..W....W....W
-......WWW
-.....W.W.W
-.......W
+......W......
+.....WWW.....
+..W...W...W..
+...W..W..W...
+....W.W.W....
+.W...WWW...W.
+WWWWWWWWWWWWW
+.W...WWW...W.
+....W.W.W....
+...W..W..W...
+..W...W...W..
+.....WWW.....
+......W......
 ]],
 
 cloud = [[
@@ -257,32 +258,32 @@ WWWWWWWWWWWWWWW
 ]],
 
 rain = [[
-...WWWW
-..WWWWWW.WW
+...WWWW......
+..WWWWWW.WW..
 WWWWWWWWWWWWW
 WWWWWWWWWWWWW
-.WWWWWWWWWWW
+.WWWWWWWWWWW.
 .............
-...W...W...W
-..W...W...W
+...WW...WW...
+..WW...WW....
 .............
-.....W...W
-....W...W
+.WW...WW...WW
+WW...WW...WW.
 ]],
 
 storm = [[
-...WWWW
-..WWWWWW.WW
+...WWWW......
+..WWWWWW.WW..
 WWWWWWWWWWWWW
 WWWWWWWWWWWWW
-.WWWWWWWWWWW
+.WWWWWWWWWWW.
 .............
-......WWW
-.....WWW
-....WWWWW
-......WW
-.....WW
-....W
+......WWW....
+.....WWW.....
+....WWWWW....
+......WW.....
+.....WW......
+.....W.......
 ]],
 
 wind = [[
@@ -327,17 +328,18 @@ WWWWWWWW..WW
 ]],
 
 palm = [[
-...WWW.WWWW
-.WWWWWWWWWWWW
-WWW..WWW..WWW
-W...WWWWW...W
-...W.WW.W
-......WW
-.......WW
-.......WW
-......WW
-......WW
-...WWWWWWW
+...WWW..WWW...
+.WWWWWWWWWWWW.
+WWWW.WWWW.WWWW
+WW..WWWWWW..WW
+W..WW.WW.WW..W
+...W..WW..W...
+.......WW.....
+.......WW.....
+.......WW.....
+......WW......
+......WW......
+...WWWWWWWW...
 ]],
 
 wave = [[
@@ -376,5 +378,22 @@ WWWW....WWWWW
 .....WW
 ..WWWWWWWW
 .WWWWWWWWWW
+]],
+
+clover = [[
+.....WWWW.....
+....WWWWWW....
+....WWWWWW....
+....WWWWWW....
+.WWW.WWWW.WWW.
+WWWWW.WW.WWWWW
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+WWWWW.WW.WWWWW
+.WWW.WWWW.WWW.
+....WWWWWW.WW.
+....WWWWWW..WW
+....WWWWWW....
+.....WWWW.....
 ]],
 }

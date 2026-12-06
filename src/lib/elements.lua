@@ -23,11 +23,13 @@ local ColorPicker = ElementClass("ColorPicker")
 local Label = ElementClass("Label")
 local Paragraph = ElementClass("Paragraph")
 local Progress = ElementClass("Progress")
+local Swatches = ElementClass("Swatches")
 local ItemSlots = ElementClass("ItemSlots")
 
 Library.Elements = Types
 Library.DependencyBoxes = {}
 Library.Keybinds = {}
+Library.PendingFlags = {} -- config values for flags whose elements do not exist yet
 
 function Element.new(kind, container, flag, opts)
 	local e = setmetatable({}, Types[kind] or Element)
@@ -59,6 +61,8 @@ function Element:_Register(searchText)
 		else
 			Library.Options[self.Flag] = self
 		end
+		-- remembered for Library:ResetConfig
+		if self.Serialize then self.DefaultValue = self:Serialize() end
 	end
 	if self.Tab and self.Row then
 		local items = self.Tab.SearchItems
@@ -87,6 +91,13 @@ function Element:_Register(searchText)
 		if self.Owner.Disabled then self.Disabled = true end
 	end
 	if self.Disabled then self:SetDisabled(true) end
+	-- a config loaded before this element existed (autoload, or a script that yields) still applies
+	local pending = self.Flag and Library.PendingFlags[self.Flag]
+	if pending ~= nil and self.Save and self.Deserialize then
+		Library.PendingFlags[self.Flag] = nil
+		local ok, err = pcall(self.Deserialize, self, pending)
+		if not ok then warn("[Tessera] could not load " .. self.Flag .. ": " .. tostring(err)) end
+	end
 end
 
 function Element:_Emit(...)
@@ -1555,6 +1566,90 @@ function Container:AddImage(opts)
 	e.Image = img
 	function e:Set(image) img.Image = image end
 	return e
+end
+
+------------------------------------------------------------------------
+-- Swatches: a row of preset colours; a ring slides to the chosen one
+------------------------------------------------------------------------
+
+function Container:AddSwatches(flag, opts)
+	flag, opts = Util.Opts(flag, opts)
+	local e = Element.new("Swatches", self, flag, opts)
+	local size = opts.Size or 22
+	e.Colors = {}
+	for i, c in ipairs(opts.Colors or {}) do
+		e.Colors[i] = type(c) == "string" and Util.FromHex(c) or c
+	end
+	local row = self:_Stack(e)
+	local holder = Util.Create("Frame", { Name = "Swatches", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = 3, Parent = row })
+	local grid = Util.Create("Frame", { Name = "Grid", BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = holder })
+	Util.Padding(grid, 3, 3, 3, 3)
+	Util.Create("UIGridLayout", { CellSize = UDim2.fromOffset(size, size), CellPadding = UDim2.fromOffset(8, 8), SortOrder = Enum.SortOrder.LayoutOrder, Parent = grid })
+	e.Ring = Util.Create("Frame", { Name = "Ring", BackgroundTransparency = 1, Size = UDim2.fromOffset(size + 6, size + 6), Visible = false, ZIndex = 2, Parent = holder })
+	Util.Corner(e.Ring, 8)
+	Util.Stroke(e.Ring, "Text", 0, 2)
+	e.Buttons = {}
+	for i, c in ipairs(e.Colors) do
+		local b = Util.Create("TextButton", { Name = Util.ToHex(c), Text = "", AutoButtonColor = false, BackgroundColor3 = c, LayoutOrder = i, Parent = grid })
+		Util.Corner(b, 6)
+		Util.Stroke(b, "Border") -- keeps a near-white or near-black swatch visible on any theme
+		local scale = Util.Create("UIScale", { Parent = b })
+		b.MouseEnter:Connect(function() Motion.Tween(scale, { Scale = 1.1 }, Motion.Fast) end)
+		b.MouseLeave:Connect(function() Motion.Tween(scale, { Scale = 1 }, Motion.Fast) end)
+		b.MouseButton1Click:Connect(function()
+			if not e.Disabled then e:Set(c) end
+		end)
+		e.Buttons[i] = b
+	end
+	e.Value = opts.Default and (type(opts.Default) == "string" and Util.FromHex(opts.Default) or opts.Default) or nil
+	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() e:_PlaceRing(true) end)
+	e.Control = holder
+	e:_PlaceRing(true)
+	e:_Register()
+	return e
+end
+
+function Swatches:_Index(color)
+	if typeof(color) ~= "Color3" then return nil end
+	local hex = Util.ToHex(color)
+	for i = 1, #self.Colors do
+		if Util.ToHex(self.Colors[i]) == hex then return i end
+	end
+	return nil
+end
+
+function Swatches:_PlaceRing(instant)
+	local i = self:_Index(self.Value)
+	local b = i and self.Buttons[i]
+	if not b then
+		self.Ring.Visible = false
+		return
+	end
+	if b.AbsoluteSize.X <= 0 then return end -- not laid out yet; the size signal places it later
+	local s = Library.Scale
+	local rel = (b.AbsolutePosition - self.Control.AbsolutePosition) / s
+	local target = UDim2.fromOffset(rel.X - 3, rel.Y - 3)
+	local wasHidden = not self.Ring.Visible
+	self.Ring.Visible = true
+	Motion.Tween(self.Ring, { Position = target }, (instant or wasHidden) and 0 or Motion.Base)
+end
+
+-- color: Color3 or hex. A colour outside the row hides the ring.
+function Swatches:Set(color, silent)
+	if type(color) == "string" then color = Util.FromHex(color) end
+	if typeof(color) ~= "Color3" then return end
+	self.Value = color
+	self:_PlaceRing(false)
+	if silent then
+		Library:_FlagChanged(self)
+	else
+		self:_Emit(color)
+	end
+end
+
+function Swatches:Serialize() return self.Value and Util.ToHex(self.Value) or nil end
+function Swatches:Deserialize(v)
+	if v ~= nil then self:Set(v) end
 end
 
 ------------------------------------------------------------------------
